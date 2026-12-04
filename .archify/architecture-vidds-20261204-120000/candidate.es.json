@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Flujo de incidencias de VIDDS",
+    "subtitle": "Un prototipo de tesis: de la captura de cámara al monitoreo de incidencias",
+    "locale": "es",
+    "output": "public/projects/drowsiness-project/vidds-architecture.es.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "camera", "type": "external", "label": "Captura de cámara", "sublabel": "Prototipo vehicular" },
+    { "id": "edge-detection", "type": "backend", "label": "Detección embebida", "sublabel": "Python · OpenCV · MediaPipe · EAR" },
+    { "id": "driver-alert", "type": "external", "label": "Alerta audible", "sublabel": "Aviso local al conductor" },
+    { "id": "incident-api", "type": "backend", "label": "API de incidencias", "sublabel": "Spring Boot" },
+    { "id": "incident-store", "type": "database", "label": "Almacén de incidencias", "sublabel": "MongoDB" },
+    { "id": "monitoring-dashboard", "type": "frontend", "label": "Dashboard de monitoreo", "sublabel": "Angular · actualizaciones en vivo" }
+  ],
+  "connections": [
+    { "id": "camera-frames", "from": "camera", "to": "edge-detection", "label": "fotogramas de cámara", "variant": "emphasis" },
+    { "id": "local-alert", "from": "edge-detection", "to": "driver-alert", "label": "cuando se cumple la condición EAR" },
+    { "id": "incident-report", "from": "edge-detection", "to": "incident-api", "label": "incidencia + coordenadas · HTTP POST", "variant": "emphasis" },
+    { "id": "persist-incident", "from": "incident-api", "to": "incident-store", "label": "persistir incidencia" },
+    { "id": "live-notification", "from": "incident-api", "to": "monitoring-dashboard", "label": "STOMP /topic/statistics", "variant": "emphasis" },
+    { "id": "incident-query", "from": "monitoring-dashboard", "to": "incident-api", "label": "consultar incidencias · REST" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Decisión", "items": ["La detección y la alerta al conductor permanecen en el dispositivo.", "La plataforma recibe una incidencia después de la acción local de seguridad."] },
+    { "dot": "emerald", "title": "Contrapartida", "items": ["El prototipo usa una regla EAR configurada, no un diagnóstico clínico.", "El dashboard recibe una notificación en vivo y recarga las incidencias almacenadas."] }
+  ]
+}

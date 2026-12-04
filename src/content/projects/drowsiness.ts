@@ -6,7 +6,7 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
       {
         type: "text",
         id: "thesis-context",
-        title: "A thesis built around a real safety problem",
+        title: "Problem: a thesis built around a real safety problem",
         paragraphs: [
           "I developed this project as the thesis that earned my Systems Engineering degree with an AI focus. It addressed a road-safety problem in Lambayeque, Peru: driver drowsiness can impair neurocognitive functions, reduce reaction capacity, and contribute to preventable traffic accidents.",
           "In 2024, integrated drowsiness-assistance capabilities were becoming common in parts of the European automotive market, but comparable systems were not yet broadly accessible in the local Latin American context. The work therefore focused on an applied, connected solution that could be evaluated in a real vehicle.",
@@ -20,6 +20,30 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
           "The objective was to build and evaluate a system that detects possible driver drowsiness with deep learning and IoT, alerts the driver, records the incident, and makes it visible through a real-time monitoring platform. The result was VIDDS: the Very Intelligent Drowsiness Detection System.",
           "VIDDS connects facial analysis, embedded computing, physical hardware, location tracking, backend services, MongoDB persistence, and an Angular monitoring dashboard. Its purpose is to help prevent accidents and the avoidable loss of drivers' lives.",
         ],
+      },
+      {
+        type: "text",
+        id: "architecture-overview",
+        title: "Architecture: keep detection local, make incidents visible",
+        paragraphs: [
+          "VIDDS follows one deliberate path: the camera feeds the embedded Python application, which combines OpenCV capture, MediaPipe Face Mesh landmarks, and the EAR rule. When that rule is met, the device alerts the driver locally and reports an incident with coordinates to the platform.",
+          "The Spring Boot API persists incidents in MongoDB and publishes a STOMP notification. The Angular dashboard listens for that notification and reloads incident data for the monitoring view. The diagram shows this operational flow rather than a dependency graph.",
+        ],
+      },
+      {
+        type: "diagram",
+        id: "architecture-diagram",
+        title: "VIDDS architecture at a glance",
+        diagram: {
+          src: "/projects/drowsiness-project/vidds-architecture.svg",
+          interactiveSrc: "/projects/drowsiness-project/vidds-architecture.en.html",
+          interactiveTitle: "Interactive VIDDS architecture diagram",
+          alt: "VIDDS architecture from camera capture to incident monitoring",
+          width: 513,
+          height: 560,
+          caption:
+            "The local warning and the platform report branch from the embedded detection step; the dashboard receives a live notification and reads stored incidents.",
+        },
       },
       {
         type: "text",
@@ -109,6 +133,23 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "text",
+        id: "technical-decisions",
+        title: "Technical decisions",
+        paragraphs: [
+          "Detection and the audible warning run at the edge, so the driver receives feedback without waiting for the monitoring platform. The backend owns incident persistence and the dashboard-facing notification channel, keeping the device focused on capture, evaluation, and reporting.",
+          "The dashboard combines a STOMP notification with a REST reload of incident data. This makes the UI react to a new event while retaining MongoDB as the source for the incident list.",
+        ],
+      },
+      {
+        type: "callout",
+        id: "trade-offs",
+        title: "Trade-offs",
+        emphasis: "decision",
+        body:
+          "VIDDS uses a configured EAR threshold and duration as a prototype engineering rule. It is explainable and practical for the thesis system, but it is not presented as a clinical diagnosis or a universal drowsiness model.",
+      },
+      {
         type: "list",
         id: "monitoring-experience",
         title: "Incident visibility in real time",
@@ -128,6 +169,14 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         paragraphs: [
           "VIDDS was evaluated in a real vehicle while a participant alternated between normal behavior and simulated falling asleep and asleep states. The validation covered different lighting conditions, head accessories, and glasses and no glasses.",
           "When the participant simulated drowsiness, the physical prototype emitted its audible alert and the monitoring interface registered the resulting incident. This connected the driver scenario, the embedded device, GPS data, backend communication, stored records, and the dashboard in one end-to-end test.",
+        ],
+      },
+      {
+        type: "text",
+        id: "learning-outcome",
+        title: "Result and learning",
+        paragraphs: [
+          "The field validation connected the physical warning, incident report, persistence, and monitoring interface in a real vehicle scenario. The main learning was that an AI safety prototype gains value when its detection rule, local response, and operational visibility are designed as one system.",
         ],
       },
       {
@@ -175,7 +224,7 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
       {
         type: "text",
         id: "thesis-context",
-        title: "Una tesis construida alrededor de un problema real de seguridad",
+        title: "Problema: una tesis construida alrededor de un problema real de seguridad",
         paragraphs: [
           "Desarrollé este proyecto como la tesis con la que obtuve el título de Ingeniería de Sistemas con enfoque en inteligencia artificial. Abordó un problema de seguridad vial en Lambayeque, Perú: la somnolencia puede afectar las funciones neurocognitivas del conductor, reducir su capacidad de reacción y contribuir a accidentes de tránsito evitables.",
           "En 2024, las funciones integradas de asistencia ante la somnolencia empezaban a ser comunes en partes del mercado automotor europeo, pero sistemas comparables todavía no eran ampliamente accesibles en el contexto latinoamericano local. Por ello, el trabajo se centró en una solución aplicada y conectada que pudiera evaluarse en un vehículo real.",
@@ -189,6 +238,30 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
           "El objetivo fue construir y evaluar un sistema que detectara una posible somnolencia del conductor mediante deep learning e IoT, alertara al conductor, registrara el incidente y lo hiciera visible en una plataforma de monitoreo en tiempo real. El resultado fue VIDDS: Very Intelligent Drowsiness Detection System.",
           "VIDDS conecta análisis facial, computación embebida, hardware físico, rastreo de ubicación, servicios backend, persistencia en MongoDB y un panel de monitoreo en Angular. Su propósito es ayudar a prevenir accidentes y la pérdida evitable de vidas de conductores.",
         ],
+      },
+      {
+        type: "text",
+        id: "architecture-overview",
+        title: "Arquitectura: mantener la detección local y hacer visibles las incidencias",
+        paragraphs: [
+          "VIDDS sigue un flujo deliberado: la cámara alimenta la aplicación embebida en Python, que combina captura con OpenCV, puntos de Face Mesh de MediaPipe y la regla EAR. Cuando se cumple esa regla, el dispositivo alerta localmente al conductor y reporta una incidencia con coordenadas a la plataforma.",
+          "La API en Spring Boot persiste las incidencias en MongoDB y publica una notificación STOMP. El dashboard Angular escucha esa notificación y recarga los datos de incidencias para la vista de monitoreo. El diagrama muestra este flujo operativo, no un grafo de dependencias.",
+        ],
+      },
+      {
+        type: "diagram",
+        id: "architecture-diagram",
+        title: "Arquitectura de VIDDS de un vistazo",
+        diagram: {
+          src: "/projects/drowsiness-project/vidds-architecture.svg",
+          interactiveSrc: "/projects/drowsiness-project/vidds-architecture.es.html",
+          interactiveTitle: "Diagrama interactivo de la arquitectura de VIDDS",
+          alt: "Arquitectura de VIDDS desde la captura de cámara hasta el monitoreo de incidencias",
+          width: 513,
+          height: 560,
+          caption:
+            "La alerta local y el reporte a la plataforma parten de la detección embebida; el dashboard recibe una notificación en vivo y consulta las incidencias almacenadas.",
+        },
       },
       {
         type: "text",
@@ -278,6 +351,23 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "text",
+        id: "technical-decisions",
+        title: "Decisiones técnicas",
+        paragraphs: [
+          "La detección y la alerta audible se ejecutan en el borde, por lo que el conductor recibe una respuesta sin esperar a la plataforma de monitoreo. El backend asume la persistencia de incidencias y el canal de notificaciones para el dashboard, manteniendo al dispositivo enfocado en capturar, evaluar y reportar.",
+          "El dashboard combina una notificación STOMP con una recarga REST de los datos de incidencias. Así, la interfaz reacciona ante un evento nuevo mientras MongoDB se mantiene como fuente de la lista de incidencias.",
+        ],
+      },
+      {
+        type: "callout",
+        id: "trade-offs",
+        title: "Trade-offs",
+        emphasis: "decision",
+        body:
+          "VIDDS utiliza un umbral y una duración EAR configurados como regla de ingeniería del prototipo. Es una solución explicable y práctica para el sistema de tesis, pero no se presenta como un diagnóstico clínico ni como un modelo universal de somnolencia.",
+      },
+      {
         type: "list",
         id: "monitoring-experience",
         title: "Visibilidad del incidente en tiempo real",
@@ -297,6 +387,14 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         paragraphs: [
           "VIDDS fue evaluado en un vehículo real mientras un participante alternaba entre un comportamiento normal y estados simulados de quedarse dormido y estar dormido. La validación cubrió diferentes condiciones de iluminación, accesorios en la cabeza y el uso o ausencia de lentes.",
           "Cuando el participante simuló somnolencia, el prototipo físico emitió su alerta audible y la interfaz de monitoreo registró el incidente resultante. Esto conectó el escenario del conductor, el dispositivo embebido, los datos GPS, la comunicación con el backend, los registros almacenados y el dashboard en una prueba de extremo a extremo.",
+        ],
+      },
+      {
+        type: "text",
+        id: "learning-outcome",
+        title: "Resultado y aprendizaje",
+        paragraphs: [
+          "La validación de campo conectó la alerta física, el reporte de incidencia, la persistencia y la interfaz de monitoreo en un escenario de vehículo real. El aprendizaje principal fue que un prototipo de seguridad con IA gana valor cuando su regla de detección, respuesta local y visibilidad operativa se diseñan como un solo sistema.",
         ],
       },
       {

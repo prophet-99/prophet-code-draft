@@ -25,3 +25,14 @@ test("case-study validation rejects video blocks without source or accessible te
   assert.match(source, /!\["landscape", "portrait"\]\.includes\(video\.orientation\)/)
   assert.match(source, /block\.type === "video"\) assertVideo\(block\.video, block\.id\)/)
 })
+
+test("interactive diagram metadata is typed as a complete local source and title pair", async () => {
+  const source = await readFile(contentTypesPath, "utf8")
+
+  assert.match(source, /export interface CaseStudyDiagram extends CaseStudyMedia/)
+  assert.match(source, /interactiveSrc\?: string/)
+  assert.match(source, /interactiveTitle\?: string/)
+  assert.match(source, /const assertDiagram/)
+  assert.match(source, /hasInteractiveSource !== hasInteractiveTitle/)
+  assert.match(source, /block\.type === "diagram"\) assertDiagram\(block\.diagram, block\.id\)/)
+})

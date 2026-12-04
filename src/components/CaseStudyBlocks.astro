@@ -235,22 +235,54 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
         )}
 
         {block.type === "diagram" && (
-          <figure class="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg md:p-8 dark:border-gray-800 dark:bg-gray-900">
-            {block.title && (
+          <figure
+            class:list={[
+              block.diagram.interactiveSrc
+                ? "architecture-stage"
+                : "rounded-2xl border border-gray-200 bg-white p-4 shadow-lg md:p-8 dark:border-gray-800 dark:bg-gray-900",
+            ]}
+            data-architecture-stage={block.diagram.interactiveSrc ? "" : undefined}
+          >
+            {!block.diagram.interactiveSrc && block.title && (
               <h2 class="mb-6 text-balance text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100">
                 {block.title}
               </h2>
             )}
-            <img
-              src={block.diagram.src}
-              alt={block.diagram.alt}
-              width={block.diagram.width}
-              height={block.diagram.height}
-              loading="lazy"
-              decoding="async"
-              class="mx-auto h-auto max-h-[48rem] w-full object-contain"
-            />
-            {(block.description || block.diagram.caption) && (
+            {block.diagram.interactiveSrc ? (
+              <>
+                <div class="architecture-stage__viewport">
+                  <iframe
+                    data-archify-src={block.diagram.interactiveSrc}
+                    title={block.diagram.interactiveTitle || block.diagram.alt}
+                    loading="lazy"
+                    sandbox="allow-scripts"
+                    class="h-[38rem] w-full border-0 md:h-[46rem]"
+                  ></iframe>
+                </div>
+                <noscript>
+                  <img
+                    src={block.diagram.src}
+                    alt={block.diagram.alt}
+                    width={block.diagram.width}
+                    height={block.diagram.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="mx-auto h-auto max-h-[48rem] w-full object-contain"
+                  />
+                </noscript>
+              </>
+            ) : (
+              <img
+                src={block.diagram.src}
+                alt={block.diagram.alt}
+                width={block.diagram.width}
+                height={block.diagram.height}
+                loading="lazy"
+                decoding="async"
+                class="mx-auto h-auto max-h-[48rem] w-full object-contain"
+              />
+            )}
+            {!block.diagram.interactiveSrc && (block.description || block.diagram.caption) && (
               <figcaption class="mt-5 border-t border-gray-200 pt-4 text-sm leading-6 text-gray-600 dark:border-gray-800 dark:text-gray-400">
                 {block.description || block.diagram.caption}
               </figcaption>
@@ -278,6 +310,32 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
   }
 </article>
 
+<script>
+  const synchronizeArchitectureStages = (): void => {
+    const theme = document.documentElement.classList.contains("dark") ? "dark" : "light"
+
+    document
+      .querySelectorAll<HTMLIFrameElement>("[data-architecture-stage] iframe[data-archify-src]")
+      .forEach((frame) => {
+        const source = frame.dataset.archifySrc
+        if (!source) return
+
+        const artifactUrl = new URL(source, window.location.origin)
+        artifactUrl.searchParams.set("theme", theme)
+        if (frame.src !== artifactUrl.href) frame.src = artifactUrl.href
+      })
+  }
+
+  const architectureStageThemeObserver = new MutationObserver(synchronizeArchitectureStages)
+  architectureStageThemeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  })
+
+  document.addEventListener("astro:page-load", synchronizeArchitectureStages)
+  synchronizeArchitectureStages()
+</script>
+
 <style>
   .case-study-article {
     border-bottom: 1px solid rgb(229 231 235);
@@ -296,6 +354,11 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
   .case-study-callout {
     border-color: rgb(253 224 71 / 0.8);
     background: rgb(254 252 232 / 0.8);
+  }
+
+  .architecture-stage__viewport {
+    overflow: hidden;
+    border-radius: 1rem;
   }
 
   .case-study-callout[data-emphasis="decision"] {

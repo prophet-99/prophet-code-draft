@@ -8,6 +8,11 @@ export interface CaseStudyMedia {
   caption?: string
 }
 
+export interface CaseStudyDiagram extends CaseStudyMedia {
+  interactiveSrc?: string
+  interactiveTitle?: string
+}
+
 export interface CaseStudyVideo {
   src: string
   orientation: "landscape" | "portrait"
@@ -63,7 +68,7 @@ export interface CaseStudyGalleryBlock extends CaseStudyBlockBase {
 
 export interface CaseStudyDiagramBlock extends CaseStudyBlockBase {
   type: "diagram"
-  diagram: CaseStudyMedia
+  diagram: CaseStudyDiagram
   description?: string
 }
 
@@ -121,6 +126,18 @@ const assertFormula = (formula: CaseStudyFormula, blockId: string): void => {
   }
 }
 
+const assertDiagram = (diagram: CaseStudyDiagram, blockId: string): void => {
+  assertMedia(diagram, blockId)
+
+  const hasInteractiveSource = Boolean(diagram.interactiveSrc?.trim())
+  const hasInteractiveTitle = Boolean(diagram.interactiveTitle?.trim())
+  if (hasInteractiveSource !== hasInteractiveTitle) {
+    throw new Error(
+      `Case study diagram block "${blockId}" requires both an interactive source and an accessible title.`,
+    )
+  }
+}
+
 const validateLocaleContent = (content: CaseStudyContent, locale: Locale): void => {
   const ids = new Set<string>()
 
@@ -133,7 +150,7 @@ const validateLocaleContent = (content: CaseStudyContent, locale: Locale): void 
     if (block.type === "image") assertMedia(block.image, block.id)
     if (block.type === "video") assertVideo(block.video, block.id)
     if (block.type === "formula") assertFormula(block.formula, block.id)
-    if (block.type === "diagram") assertMedia(block.diagram, block.id)
+    if (block.type === "diagram") assertDiagram(block.diagram, block.id)
     if (block.type === "gallery") {
       if (block.images.length < 1 || block.images.length > 5) {
         throw new Error(`Gallery block "${block.id}" supports between 1 and 5 images.`)
