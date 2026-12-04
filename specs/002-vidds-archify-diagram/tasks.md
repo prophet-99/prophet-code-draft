@@ -70,3 +70,44 @@
   Estimate: 10 minutes.
   RFs: RF-1, RF-2, RF-3, RF-4, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-11, RF-12, RF-13, RF-14.
   Done when: The implementation is committed with an English Conventional Commit message and no remote action has been taken.
+
+- [x] T13 — Update the approved VIDDS Architecture Stage specification, implementation plan, and regeneration guidance for native iframe-bounded Presentation Stage and consolidated trade-offs.
+  Estimate: 20 minutes.
+  RFs: RF-1, RF-11, RF-15, RF-16, RF-17.
+  Done when: The specification, plan, tasks, and regeneration guide describe Archify's native `present=1` state, preserve the iframe boundary, and state that the standalone trade-offs callout is removed.
+
+- [x] T14 — Add failing regression checks for native Archify Presentation Stage and the absence of the redundant trade-offs callout.
+  Depends on: T13.
+  Estimate: 15 minutes.
+  RFs: RF-1, RF-2, RF-15, RF-16, RF-17.
+  Done when: The automated checks fail against the current renderer and narrative because they do not yet request `present=1` or consolidate the trade-offs content.
+
+- [x] T15 — Render the VIDDS Architecture Stage in native Presentation Stage and consolidate trade-offs into the bilingual technical-decisions narrative.
+  Depends on: T14.
+  Estimate: 25 minutes.
+  RFs: RF-1, RF-2, RF-3, RF-8, RF-13, RF-15, RF-16, RF-17.
+  Done when: Both localized local-artifact URLs request `present=1` with the synchronized theme, the iframe remains bounded to the Architecture Stage, and neither locale contains a standalone trade-offs callout.
+
+- [x] T16 — Run the project test suite after the Presentation Stage update.
+  Depends on: T15.
+  Estimate: 10 minutes.
+  RFs: RF-1, RF-2, RF-3, RF-8, RF-13, RF-15, RF-16, RF-17.
+  Done when: `pnpm test` exits successfully.
+
+- [x] T17 — Run the production build after the Presentation Stage update.
+  Depends on: T16.
+  Estimate: 10 minutes.
+  RFs: RF-1, RF-2, RF-3, RF-8, RF-13, RF-15, RF-16, RF-17.
+  Done when: `pnpm build` exits successfully after the test suite.
+
+- [x] T18 — Visually review native Presentation Stage on the English and Spanish case-study routes.
+  Depends on: T17.
+  Estimate: 20 minutes.
+  RFs: RF-3, RF-4, RF-8, RF-13, RF-15, RF-16, RF-17.
+  Done when: Desktop and narrow layouts show Archify Presentation Stage inside the case study, without its supporting cards, internal vertical scroll, a duplicate portfolio card, or horizontal page overflow.
+
+- [x] T19 — Commit the Presentation Stage refinement without pushing or deploying.
+  Depends on: T18.
+  Estimate: 10 minutes.
+  RFs: RF-1, RF-2, RF-3, RF-4, RF-8, RF-11, RF-13, RF-15, RF-16, RF-17.
+  Done when: The refinement is committed with an English Conventional Commit message and no remote action has been taken.

@@ -16,9 +16,13 @@ test("VIDDS ships local Archify interactive artifacts and an SVG fallback", asyn
 test("VIDDS presents matching bilingual architecture narrative and diagram metadata", async () => {
   const source = await readFile(narrativePath, "utf8")
 
-  for (const id of ["architecture-overview", "technical-decisions", "trade-offs", "learning-outcome", "architecture-diagram"]) {
+  for (const id of ["architecture-overview", "technical-decisions", "learning-outcome", "architecture-diagram"]) {
     assert.equal((source.match(new RegExp(`id: "${id}"`, "g")) || []).length, 2)
   }
+
+  assert.doesNotMatch(source, /id: "trade-offs"/)
+  assert.match(source, /title: "Technical decisions and trade-offs"/)
+  assert.match(source, /title: "Decisiones técnicas y contrapartidas"/)
 
   assert.match(source, /src: "\/projects\/drowsiness-project\/vidds-architecture\.svg"/)
   assert.match(source, /interactiveSrc: "\/projects\/drowsiness-project\/vidds-architecture\.en\.html"/)
@@ -39,6 +43,7 @@ test("case studies render local interactive diagrams as a theme-synced Architect
   assert.match(source, /loading="lazy"/)
   assert.match(source, /document\.documentElement\.classList\.contains\("dark"\)/)
   assert.match(source, /searchParams\.set\("theme", theme\)/)
+  assert.match(source, /searchParams\.set\("present", "1"\)/)
   assert.match(source, /new MutationObserver\(synchronizeArchitectureStages\)/)
   assert.match(source, /querySelectorAll<HTMLIFrameElement>\("\[data-architecture-stage\] iframe\[data-archify-src\]"\)/)
   assert.match(source, /!block\.diagram\.interactiveSrc && block\.title/)
@@ -54,6 +59,7 @@ test("VIDDS documents a non-persistent Archify regeneration path", async () => {
   assert.doesNotMatch(source, /--global/)
   assert.match(source, /vidds-architecture\.en\.html/)
   assert.match(source, /vidds-architecture\.es\.html/)
+  assert.match(source, /present=1/)
   assert.match(source, /drowsiness-app-vidds/)
   assert.match(source, /drowsiness-app-backend/)
   assert.match(source, /drowsiness-app-frontend/)

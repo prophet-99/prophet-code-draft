@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The VIDDS case study uses a single curated, interactive architecture diagram for the journey from camera capture to incident monitoring. It is not a dependency graph and intentionally omits internal implementation detail that does not help a technical portfolio reader understand the system. The site serves the self-contained Archify HTML locally and retains a local SVG for visitors without scripting.
+The VIDDS case study uses a single curated, interactive architecture diagram for the journey from camera capture to incident monitoring. It is not a dependency graph and intentionally omits internal implementation detail that does not help a technical portfolio reader understand the system. The site serves the self-contained Archify HTML locally and retains a local SVG for visitors without scripting. The technical trade-off is included in the narrative technical-decisions section rather than repeated as a separate card below the diagram.
 
 ## Evidence boundary
 
@@ -30,8 +30,8 @@ Do not add providers, deployment infrastructure, client data, private URLs, cred
    node <archify-skill-root>/bin/archify.mjs deliver architecture .archify/architecture-vidds-20261204-120000/candidate.es.json public/projects/drowsiness-project/vidds-architecture.es.html --quality showcase --json
    ```
 
-4. Keep `public/projects/drowsiness-project/vidds-architecture.svg` synchronized as the no-script fallback. The portfolio renderer appends Archify's supported `theme=light` or `theme=dark` parameter to the local HTML URL according to the active portfolio theme; do not hard-code a theme into either artifact.
-5. Review the interactive HTML and fallback at desktop and narrow widths in both case-study routes before replacing committed assets. Confirm that the local-warning branch, incident API, MongoDB persistence, STOMP notification, and dashboard read path remain legible, that Archify is the only visible diagram title, and that light and dark themes match the surrounding page.
+4. Keep `public/projects/drowsiness-project/vidds-architecture.svg` synchronized as the no-script fallback. The portfolio renderer appends Archify's supported `theme=light` or `theme=dark` parameter and the native `present=1` parameter to the local HTML URL according to the active portfolio theme; do not hard-code either state into an artifact. `present=1` makes Archify use Presentation Stage inside the bounded iframe, where it hides its supporting cards; it does not invoke browser fullscreen.
+5. Review the interactive HTML and fallback at desktop and narrow widths in both case-study routes before replacing committed assets. Confirm that the local-warning branch, incident API, MongoDB persistence, STOMP notification, and dashboard read path remain legible, that Archify is the only visible diagram title, Presentation Stage has no supporting cards or internal vertical scroll, and that light and dark themes match the surrounding page.
 6. Run `pnpm test` and then `pnpm build` before committing.
 
 The original generation passed Archify validation, delivery, and artifact checks. Its automated Chrome browser-check could not run in this environment because the local Chrome DevTools pipe closed before inspection. If that recurs, do not treat it as a successful browser check: use an environment where Archify can complete its browser inspection, or obtain approval before changing the generation approach.

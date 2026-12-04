@@ -135,19 +135,12 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
       {
         type: "text",
         id: "technical-decisions",
-        title: "Technical decisions",
+        title: "Technical decisions and trade-offs",
         paragraphs: [
           "Detection and the audible warning run at the edge, so the driver receives feedback without waiting for the monitoring platform. The backend owns incident persistence and the dashboard-facing notification channel, keeping the device focused on capture, evaluation, and reporting.",
           "The dashboard combines a STOMP notification with a REST reload of incident data. This makes the UI react to a new event while retaining MongoDB as the source for the incident list.",
-        ],
-      },
-      {
-        type: "callout",
-        id: "trade-offs",
-        title: "Trade-offs",
-        emphasis: "decision",
-        body:
           "VIDDS uses a configured EAR threshold and duration as a prototype engineering rule. It is explainable and practical for the thesis system, but it is not presented as a clinical diagnosis or a universal drowsiness model.",
+        ],
       },
       {
         type: "list",
@@ -353,19 +346,12 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
       {
         type: "text",
         id: "technical-decisions",
-        title: "Decisiones técnicas",
+        title: "Decisiones técnicas y contrapartidas",
         paragraphs: [
           "La detección y la alerta audible se ejecutan en el borde, por lo que el conductor recibe una respuesta sin esperar a la plataforma de monitoreo. El backend asume la persistencia de incidencias y el canal de notificaciones para el dashboard, manteniendo al dispositivo enfocado en capturar, evaluar y reportar.",
           "El dashboard combina una notificación STOMP con una recarga REST de los datos de incidencias. Así, la interfaz reacciona ante un evento nuevo mientras MongoDB se mantiene como fuente de la lista de incidencias.",
-        ],
-      },
-      {
-        type: "callout",
-        id: "trade-offs",
-        title: "Trade-offs",
-        emphasis: "decision",
-        body:
           "VIDDS utiliza un umbral y una duración EAR configurados como regla de ingeniería del prototipo. Es una solución explicable y práctica para el sistema de tesis, pero no se presenta como un diagnóstico clínico ni como un modelo universal de somnolencia.",
+        ],
       },
       {
         type: "list",

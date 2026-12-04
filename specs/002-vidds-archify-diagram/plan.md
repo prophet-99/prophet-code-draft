@@ -20,18 +20,18 @@ Create localized, source-controlled Archify inputs that represent the verified V
 - RF coverage: RF-3, RF-5, RF-6, RF-7, RF-9, RF-12.
 - Responsibility: provide a single curated, explorable architecture view rather than a dependency graph, with no external runtime dependency.
 
-### 3. Typed Architecture Stage renderer and theme synchronization
+### 3. Typed Architecture Stage renderer, theme synchronization, and presentation state
 
-Extend the existing `diagram` case-study block with optional, paired local interactive-source and accessible-title metadata. Render that local HTML in a lazy, sandboxed Architecture Stage only when both fields are present, preserving the existing SVG image as the no-script fallback and as the behavior for all other diagram blocks. The stage removes portfolio-card title and caption chrome so the Archify artifact owns its title and controls. A small client script observes the portfolio theme class and reloads the local artifact with Archify’s documented `theme` URL parameter.
+Extend the existing `diagram` case-study block with optional, paired local interactive-source and accessible-title metadata. Render that local HTML in a lazy, sandboxed Architecture Stage only when both fields are present, preserving the existing SVG image as the no-script fallback and as the behavior for all other diagram blocks. The stage removes portfolio-card title and caption chrome so the Archify artifact owns its title and controls. A small client script observes the portfolio theme class and reloads the local artifact with Archify’s documented `theme` URL parameter and its native `present=1` URL state. This makes Presentation Stage fill the iframe only; it is not browser fullscreen.
 
-- RF coverage: RF-3, RF-4, RF-8, RF-9, RF-13, RF-14.
-- Responsibility: preserve lazy loading, responsive containment, localized accessible metadata, and fallback behavior while allowing the Archify artifact to own its visual surface.
+- RF coverage: RF-3, RF-4, RF-8, RF-9, RF-13, RF-14, RF-15, RF-16.
+- Responsibility: preserve lazy loading, responsive containment, localized accessible metadata, and fallback behavior while allowing the Archify artifact to own its visual surface and hide its supporting cards.
 
 ### 4. Bilingual VIDDS narrative restructuring
 
-Restructure only the VIDDS content into matching English and Spanish sections for problem, architecture, technical decisions, trade-offs, and result or learning. Insert the diagram in the architecture portion and retain existing factual detail, including the thesis context, EAR limitation, hardware, alert, GPS reporting, Spring Boot backend, MongoDB persistence, and Angular monitoring dashboard. Keep English and Spanish block identifiers and order identical.
+Restructure only the VIDDS content into matching English and Spanish sections for problem, architecture, technical decisions with their trade-offs, and result or learning. Insert the diagram in the architecture portion and retain existing factual detail, including the thesis context, EAR limitation, hardware, alert, GPS reporting, Spring Boot backend, MongoDB persistence, and Angular monitoring dashboard. Fold the former standalone trade-offs callout into the technical-decisions narrative so there is no redundant card below the diagram. Keep English and Spanish block identifiers and order identical.
 
-- RF coverage: RF-1, RF-2, RF-4, RF-5, RF-6, RF-7, RF-12.
+- RF coverage: RF-1, RF-2, RF-4, RF-5, RF-6, RF-7, RF-12, RF-17.
 - Responsibility: give technical visitors an intentional engineering narrative without adding unsupported technology claims or changing unrelated case studies.
 
 ### 5. Regeneration documentation and verification
@@ -64,9 +64,9 @@ Document the non-persistent Archify command, the evidence boundary, the localize
 
 ### Present Archify as an Architecture Stage and synchronize its theme locally
 
-- Chosen: remove the outer diagram-card chrome for interactive diagrams and pass the portfolio’s current light or dark theme to the local Archify artifact through its `theme` URL parameter.
-- Rationale: the viewer becomes the single visual surface, retains its own title and controls, and follows the portfolio theme without external communication or relaxing the iframe sandbox.
-- Rejected alternative: expose the iframe’s same-origin document to the parent to mutate it directly. Combining that access with runnable scripts weakens isolation and makes regeneration more fragile.
+- Chosen: remove the outer diagram-card chrome for interactive diagrams and pass the portfolio’s current light or dark theme plus Archify's native `present=1` state to the local artifact URL.
+- Rationale: Presentation Stage hides Archify's supporting cards while retaining the interactive diagram, title, and native controls inside the bounded iframe. It follows the portfolio theme without external communication, browser-fullscreen permissions, or a relaxed sandbox.
+- Rejected alternative: use the browser fullscreen API or simulate fullscreen with parent-owned CSS. Either would leave the case-study context or duplicate Archify's state management, making the local artifact less self-contained.
 
 ### Ground the diagram in documented evidence
 
@@ -84,8 +84,8 @@ Document the non-persistent Archify command, the evidence boundary, the localize
 
 1. Extend the VIDDS architecture tests to assert that the localized HTML artifacts and SVG fallback exist, both locales retain matching IDs, and the data uses only local asset paths.
 2. Extend the model test to assert that interactive diagram metadata is paired and rejects an incomplete pair.
-3. Extend the renderer test to assert a lazy sandboxed local iframe, Architecture Stage presentation without duplicate portfolio chrome, a no-script image fallback, theme-parameter synchronization, and retained static rendering for ordinary diagram blocks.
-4. Manually inspect both localized case-study routes at narrow and desktop viewports: interactive diagram legibility, no horizontal page overflow, one visible diagram title, static fallback markup, synchronized light/dark presentation, and no external network dependency.
+3. Extend the renderer test to assert a lazy sandboxed local iframe, Architecture Stage presentation without duplicate portfolio chrome, a no-script image fallback, theme-parameter and native-presentation synchronization, and retained static rendering for ordinary diagram blocks.
+4. Manually inspect both localized case-study routes at narrow and desktop viewports: native Presentation Stage is bounded to the iframe, Archify supporting cards are absent, the interactive diagram is legible without internal scroll or horizontal page overflow, one visible diagram title remains, static fallback markup is present, light/dark presentation is synchronized, and there is no external network dependency.
 5. Manually inspect generated HTML, SVG, and sources for confidential values, private URLs, credentials, client infrastructure, raw dependency output, or unsupported components before committing them.
 6. Run `pnpm test`, then `pnpm build`; the build must type-check content, execute content validation, and generate both localized static routes.
 
@@ -95,6 +95,6 @@ Document the non-persistent Archify command, the evidence boundary, the localize
 | --- | --- |
 | Evidence review and ephemeral Archify preflight | RF-5, RF-6, RF-10, RF-12 |
 | Source-controlled diagram and local interactive HTML / SVG fallback | RF-3, RF-5, RF-6, RF-7, RF-9, RF-12 |
-| Extended typed diagram model and Architecture Stage renderer | RF-3, RF-4, RF-8, RF-9, RF-13, RF-14 |
-| Bilingual VIDDS narrative and diagram placement | RF-1, RF-2, RF-4, RF-5, RF-6, RF-7, RF-12 |
+| Extended typed diagram model and Architecture Stage renderer | RF-3, RF-4, RF-8, RF-9, RF-13, RF-14, RF-15, RF-16 |
+| Bilingual VIDDS narrative and diagram placement | RF-1, RF-2, RF-4, RF-5, RF-6, RF-7, RF-12, RF-17 |
 | Regeneration documentation and static verification | RF-2, RF-4, RF-7, RF-9, RF-10, RF-11, RF-12 |

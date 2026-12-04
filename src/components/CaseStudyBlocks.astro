@@ -322,6 +322,7 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
 
         const artifactUrl = new URL(source, window.location.origin)
         artifactUrl.searchParams.set("theme", theme)
+        artifactUrl.searchParams.set("present", "1")
         if (frame.src !== artifactUrl.href) frame.src = artifactUrl.href
       })
   }
