@@ -1,4 +1,5 @@
 import AngularIcon from "@/components/icons/Angular.astro"
+import AwsIcon from "@/components/icons/Aws.astro"
 import BootstrapIcon from "@/components/icons/Bootstrap.astro"
 import ExpressIcon from "@/components/icons/Express.astro"
 import FlaskIcon from "@/components/icons/Flask.astro"
@@ -10,7 +11,7 @@ import SpringIcon from "@/components/icons/Spring.astro"
 import TwilioIcon from "@/components/icons/Twilio.astro"
 import type { Locale } from "@/i18n/translations"
 
-export type ProjectId = "drowsiness" | "cima" | "jmp"
+export type ProjectId = "drowsiness" | "cima" | "jmp" | "event-relay"
 export type CaseStudyProjectId = ProjectId
 
 export interface ProjectTechnology {
@@ -98,9 +99,35 @@ export const TAGS = {
     class: "bg-[#ffbcbc] text-black font-medium",
     icon: TwilioIcon,
   },
+  LOCALSTACK: {
+    name: "LocalStack (AWS)",
+    class: "bg-[#ffedd5] text-black font-medium",
+    icon: AwsIcon,
+  },
 } satisfies Record<string, ProjectTechnology>
 
 export const PROJECTS: Project[] = [
+  {
+    id: "event-relay",
+    image: "/projects/event-relay-project/showcase.webp",
+    tags: [TAGS.PYTHON, TAGS.POSTGRESQL, TAGS.LOCALSTACK],
+    preview: { status: "comingSoon" },
+    repositories: [
+      {
+        label: { en: "Public repository", es: "Repositorio público" },
+        url: "https://github.com/prophet-99/event-relay-backend",
+      },
+    ],
+    references: [],
+    caseStudy: {
+      slug: "event-relay",
+      isPublished: true,
+      metaDescription: {
+        en: "Event Relay is a public learning case study of a transactional outbox, asynchronous SQS publication, and simulated notification delivery.",
+        es: "Event Relay es un caso de estudio público sobre transactional outbox, publicación asíncrona en SQS y entrega de notificaciones simulada.",
+      },
+    },
+  },
   {
     id: "drowsiness",
     image: "/projects/drowsiness-project/showcase.webp",
@@ -180,7 +207,7 @@ export const PROJECTS: Project[] = [
   },
 ]
 
-export const CASE_STUDY_PROJECT_IDS: CaseStudyProjectId[] = ["drowsiness", "cima", "jmp"]
+export const CASE_STUDY_PROJECT_IDS: CaseStudyProjectId[] = ["drowsiness", "cima", "jmp", "event-relay"]
 
 export const getProjectById = (id: ProjectId): Project => {
   const project = PROJECTS.find((item) => item.id === id)

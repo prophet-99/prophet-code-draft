@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Event Relay: transactional outbox flow",
+    "subtitle": "A learning replica: persist first, publish asynchronously",
+    "locale": "en",
+    "output": "public/projects/event-relay-project/event-relay-architecture.en.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/prophet-99/event-relay-backend",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "0ac4bf755af858991a19f356f163dbd64b3c3101"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "notification-api",
+      "type": "backend",
+      "label": "Notification API",
+      "sublabel": "Creates notification and outbox intent",
+      "sources": [{ "path": "src/app/notifications/application/services/notification_service.py", "line": 71, "end_line": 95, "label": "create" }]
+    },
+    {
+      "id": "postgresql",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Notification + outbox records",
+      "sources": [{ "path": "src/app/notifications/application/services/notification_service.py", "line": 74, "end_line": 88, "label": "single commit" }]
+    },
+    {
+      "id": "outbox-publisher",
+      "type": "backend",
+      "label": "Outbox publisher worker",
+      "sublabel": "Claims the oldest PENDING event",
+      "sources": [{ "path": "src/app/outbox_events/application/services/outbox_publishing_service.py", "line": 21, "end_line": 62, "label": "claim and publish" }]
+    },
+    {
+      "id": "sqs",
+      "type": "messagebus",
+      "label": "SQS queue",
+      "sublabel": "Asynchronous event transport",
+      "sources": [{ "path": "src/workers/outbox_publisher_worker.py", "line": 51, "end_line": 63, "label": "SQS publisher" }]
+    },
+    {
+      "id": "delivery-worker",
+      "type": "backend",
+      "label": "Delivery consumer worker",
+      "sublabel": "Dispatches one received event",
+      "sources": [{ "path": "src/workers/notification_delivery_worker.py", "line": 36, "end_line": 52, "label": "receive and ACK" }]
+    },
+    {
+      "id": "simulated-channels",
+      "type": "external",
+      "label": "Simulated channels",
+      "sublabel": "Email, SMS, and push strategies",
+      "sources": [{ "path": "src/app/notifications/application/handlers/notification_created_handler.py", "line": 75, "end_line": 87, "label": "strategy dispatch" }]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "One database transaction",
+      "wraps": ["notification-api", "postgresql"],
+      "emphasis": true
+    }
+  ],
+  "connections": [
+    { "id": "persist-intent", "from": "notification-api", "to": "postgresql", "label": "stores notification + outbox intent", "variant": "emphasis" },
+    { "id": "claim-outbox", "from": "postgresql", "to": "outbox-publisher", "label": "claims one PENDING event" },
+    { "id": "publish-envelope", "from": "outbox-publisher", "to": "sqs", "label": "publishes event envelope", "variant": "emphasis" },
+    { "id": "receive-event", "from": "sqs", "to": "delivery-worker", "label": "receives one message" },
+    { "id": "claim-notification", "from": "delivery-worker", "to": "postgresql", "label": "claims PENDING → SENDING" },
+    { "id": "dispatch-channel", "from": "delivery-worker", "to": "simulated-channels", "label": "selects channel strategy" },
+    { "id": "mark-sent", "from": "simulated-channels", "to": "postgresql", "label": "records SENT" },
+    { "id": "ack-message", "from": "delivery-worker", "to": "sqs", "label": "ACKs success / terminal state" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Consistency boundary",
+      "items": ["The notification and its outbox intent are committed together.", "The API does not publish directly to SQS."]
+    },
+    {
+      "dot": "amber",
+      "title": "Operational limit",
+      "items": ["Publishing and delivery happen in separate polling workers.", "The public replica uses simulated channel strategies, not real providers."]
+    }
+  ]
+}

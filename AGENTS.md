@@ -6,7 +6,7 @@ This repository contains the bilingual (English and Spanish) static professional
 
 ## Runtime and commands
 
-- Required runtime: Node.js `18.20.5` and pnpm `10.33.0`.
+- Required runtime: Node.js `18.20.8` and pnpm `10.33.0`.
 - Develop locally: `pnpm dev`.
 - Run tests: `pnpm test`.
 - Validate types and produce the production build: `pnpm build`.

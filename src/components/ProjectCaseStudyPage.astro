@@ -31,6 +31,7 @@ const localizedPaths = {
   es: getProjectCaseStudyPath("es", caseStudy.slug),
 }
 const projectListPath = `${getLocalePath(locale)}#proyectos`
+const usesWideLayout = projectId === "drowsiness" || projectId === "event-relay"
 ---
 
 <Layout
@@ -40,7 +41,7 @@ const projectListPath = `${getLocalePath(locale)}#proyectos`
   localizedPaths={localizedPaths}
 >
   <main class="px-4 pt-24 md:pt-32">
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-8 md:pb-12">
+    <SectionContainer wide={usesWideLayout} class="pb-8 md:pb-12">
       <a
         href={projectListPath}
         class="inline-flex items-center gap-2 rounded-md text-sm font-medium text-gray-600 transition hover:text-yellow-600 focus:outline-none focus-visible:ring focus-visible:ring-yellow-500/80 dark:text-gray-300 dark:hover:text-yellow-400"
@@ -65,7 +66,7 @@ const projectListPath = `${getLocalePath(locale)}#proyectos`
       </div>
     </SectionContainer>
 
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-12 md:pb-20">
+    <SectionContainer wide={usesWideLayout} class="pb-12 md:pb-20">
       <figure
         transition:name={`project-image-${project.id}`}
         class="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-2xl shadow-gray-950/10 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/30"
@@ -80,7 +81,7 @@ const projectListPath = `${getLocalePath(locale)}#proyectos`
       </figure>
     </SectionContainer>
 
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-12 md:pb-20">
+    <SectionContainer wide={usesWideLayout} class="pb-12 md:pb-20">
       <div class="rounded-2xl border border-gray-200 bg-white/60 p-6 shadow-sm backdrop-blur md:p-8 dark:border-gray-800 dark:bg-gray-900/50">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">
           {copy.caseStudyUi.technologies}
@@ -89,7 +90,7 @@ const projectListPath = `${getLocalePath(locale)}#proyectos`
       </div>
     </SectionContainer>
 
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-12 md:pb-20">
+    <SectionContainer wide={usesWideLayout} class="pb-12 md:pb-20">
       <div class="rounded-2xl border border-gray-200 bg-white/60 p-6 shadow-sm backdrop-blur md:p-8 dark:border-gray-800 dark:bg-gray-900/50">
         <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
           {copy.caseStudyUi.resources}
@@ -147,11 +148,11 @@ const projectListPath = `${getLocalePath(locale)}#proyectos`
       </div>
     </SectionContainer>
 
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-12 md:pb-20">
-      <CaseStudyBlocks sections={article.sections} contentsLabel={copy.caseStudyUi.contents} wide={projectId === "drowsiness"} />
+    <SectionContainer wide={usesWideLayout} class="pb-12 md:pb-20">
+      <CaseStudyBlocks sections={article.sections} contentsLabel={copy.caseStudyUi.contents} wide={usesWideLayout} />
     </SectionContainer>
 
-    <SectionContainer wide={projectId === "drowsiness"} class="pb-10">
+    <SectionContainer wide={usesWideLayout} class="pb-10">
       <a
         href={projectListPath}
         class="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-gray-100 px-4 py-2.5 font-medium text-gray-800 transition hover:border-gray-900 hover:bg-gray-800 hover:text-white focus:outline-none focus-visible:ring focus-visible:ring-yellow-500/80 focus-visible:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:border-gray-500 dark:hover:bg-gray-700 dark:focus-visible:ring-offset-neutral-950"

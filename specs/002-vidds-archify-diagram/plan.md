@@ -137,7 +137,7 @@ This section incorporates the maintainer's clarification answers and supersedes 
 - Respect the governor's reduced-motion behavior and retain its native pause control. Verify that motion visibly advances when first scrolling to the stage, that pause survives leaving/re-entering the viewport, and that theme reloads produce a clean presentation state.
 - Disable Presentation Stage exit at the artifact state-handler level, including toolbar, F, and Escape paths; hiding a button alone is insufficient. Preserve other exploration controls. Make this a documented local post-generation adaptation rather than assuming an unverified Archify configuration option.
 - Do not write reader preferences to localStorage, sessionStorage, cookies, or another persistence layer. Pause applies to the current loaded artifact only. Reload, leaving/re-entering, and browser-history restoration reset presentation and motion defaults. A theme-triggered artifact reload also resets defaults. Verify history restoration explicitly rather than assuming a fresh document.
-- Document the adaptation in `docs/architecture/vidds-archify.md` so regeneration retains the behavior. Rejected: localStorage-based defaults, forced motion under reduced-motion, or permissive iframe access.
+- Document the adaptation in `docs/architecture/README.md` so regeneration retains the behavior. Rejected: localStorage-based defaults, forced motion under reduced-motion, or permissive iframe access.
 
 ### 10. Reliable static fallback
 

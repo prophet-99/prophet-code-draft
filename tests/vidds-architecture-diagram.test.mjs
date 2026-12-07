@@ -176,7 +176,7 @@ test("localized presentation stages cannot be exited through their public contro
     assert.equal(context.Archify.presentation.active(), true)
   }
 })
-const regenerationPath = new URL("../docs/architecture/vidds-archify.md", import.meta.url)
+const regenerationPath = new URL("../docs/architecture/README.md", import.meta.url)
 
 test("VIDDS ships local Archify interactive artifacts and an SVG fallback", async () => {
   await access(new URL("public/projects/drowsiness-project/vidds-architecture.en.html", root))
@@ -231,11 +231,12 @@ test("case studies render local interactive diagrams as a theme-synced Architect
   assert.match(source, /<img[\s\S]*src=\{block\.diagram\.src\}/)
 })
 
-test("VIDDS documents a non-persistent Archify regeneration path", async () => {
+test("the Archify README documents the local VIDDS regeneration path", async () => {
   const source = await readFile(regenerationPath, "utf8")
 
-  assert.match(source, /npx skills use tt-a1i\/archify@archify --agent codex/)
+  assert.match(source, /--skill archify --agent codex/)
   assert.doesNotMatch(source, /--global/)
+  assert.match(source, /## VIDDS/)
   assert.match(source, /vidds-architecture\.en\.html/)
   assert.match(source, /vidds-architecture\.es\.html/)
   assert.match(source, /present=1/)

@@ -10,6 +10,16 @@ test("project catalog maps every project to its supplied Showcase asset", async 
   assert.match(source, /image: "\/projects\/drowsiness-project\/showcase\.webp"/)
   assert.match(source, /image: "\/projects\/cima-classroom-project\/showcase\.webp"/)
   assert.match(source, /image: "\/projects\/jmpaquaculture-project\/showcase\.webp"/)
+  assert.match(source, /image: "\/projects\/event-relay-project\/showcase\.webp"/)
+})
+
+test("Event Relay identifies LocalStack as its local AWS service emulator", async () => {
+  const source = await readFile(projectCatalogPath, "utf8")
+
+  assert.match(source, /import AwsIcon from "@\/components\/icons\/Aws\.astro"/)
+  assert.match(source, /LOCALSTACK: \{[\s\S]*name: "LocalStack \(AWS\)"/)
+  assert.match(source, /LOCALSTACK: \{[\s\S]*icon: AwsIcon/)
+  assert.match(source, /tags: \[TAGS\.PYTHON, TAGS\.POSTGRESQL, TAGS\.LOCALSTACK\]/)
 })
 
 test("Drowsiness resources include three repositories and the thesis reference", async () => {

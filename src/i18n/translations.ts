@@ -200,6 +200,11 @@ const en: Translation = {
       description:
         "My first application for a real client in Brazil was an aquaculture monitoring app built with Spring Boot and Twilio for real-time notifications. Its first version used Java and JSP.",
     },
+    "event-relay": {
+      title: "Event Relay - Transactional Outbox",
+      description:
+        "A public learning replica of a transactional outbox: persist notification intent, publish asynchronously through SQS, and make delivery limits explicit.",
+    },
   },
   projectsUi: {
     imageAlt: "Prophet Code project",
@@ -348,6 +353,11 @@ const es: Translation = {
       title: "JMPAquaculture - Monitor",
       description:
         "Mi primera aplicación para un cliente real en Brasil fue una app de monitoreo de acuicultura, desarrollada en Spring Boot y con Twilio para notificaciones en tiempo real. La primera versión fue en Java con JSP.",
+    },
+    "event-relay": {
+      title: "Event Relay - Transactional Outbox",
+      description:
+        "Una réplica pública de aprendizaje de transactional outbox: persistir la intención, publicar asíncronamente mediante SQS y hacer explícitos los límites de entrega.",
     },
   },
   projectsUi: {
