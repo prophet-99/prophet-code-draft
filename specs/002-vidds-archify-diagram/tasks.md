@@ -1,5 +1,7 @@
 # Tasks 002 — VIDDS Archify Diagram
 
+T1–T19 record the completed original implementation. T23 onward implement the clarified option A; the navigation-delay investigation was removed at the maintainer’s request. After every implementation task, run `pnpm test` and then `pnpm build` before marking it complete; report runtime mismatches. Task estimates cover the focused work, with validation required in addition.
+
 - [x] T1 — Verify the public VIDDS evidence boundary and run the non-persistent Archify preflight without GitHub, credentials, publication, or permission changes.
   Estimate: 20 minutes.
   RFs: RF-5, RF-6, RF-10, RF-12.
@@ -111,3 +113,98 @@
   Estimate: 10 minutes.
   RFs: RF-1, RF-2, RF-3, RF-4, RF-8, RF-11, RF-13, RF-15, RF-16, RF-17.
   Done when: The refinement is committed with an English Conventional Commit message and no remote action has been taken.
+
+- [x] T23 — Apply the common VIDDS detail container and left alignment.
+  Estimate: 25 minutes.
+  RFs: RF-8, RF-18, RF-27, RF-28.
+  Done when: Header, metadata, resources, contents, narrative, and media share a responsive outer container up to 56rem; narrative descriptions use the available width, headings retain their previous maximum, headings and paragraphs are left-aligned, and unrelated pages retain their layout.
+
+- [x] T24 — Consolidate and reorder the bilingual editorial content.
+  Depends on: T23.
+  Estimate: 25 minutes.
+  RFs: RF-1, RF-2, RF-5, RF-6, RF-17, RF-19, RF-20, RF-21.
+  Done when: EN/ES have matching block IDs/order, each explanation directly precedes its relevant visual, all existing images and both videos remain, and the agreed thesis motivation, operation, formula/tools, prototype construction/components, decisions/trade-offs, vehicle validation, and result/learning remain without duplicate explanations or a percentage-cut requirement.
+
+- [x] T25 — Create and document representative local video posters.
+  Estimate: 20 minutes.
+  RFs: RF-12, RF-22.
+  Done when: Each MP4 has a reviewed, non-black WebP poster with matching orientation and documented extraction timestamp/command; no confidential material is introduced.
+
+- [x] T26 — Render typed poster metadata and stable video frames.
+  Depends on: T24, T25.
+  Estimate: 20 minutes.
+  RFs: RF-2, RF-4, RF-22, RF-28.
+  Done when: Both localized video blocks use validated local poster metadata, reserve appropriate aspect ratios, show posters before playback, retain native controls and metadata-only preloading, and preserve compatibility with unrelated content.
+
+- [x] T27 — Lock the localized Archify artifacts in Presentation Stage.
+  Estimate: 25 minutes.
+  RFs: RF-11, RF-14, RF-15, RF-16, RF-29.
+  Done when: Both artifacts remain in iframe-bounded Presentation Stage through toolbar/F/Escape actions, reveal no supporting cards or duplicate titles, retain other exploration controls, and have a reproducible documented generation adaptation.
+
+- [x] T28 — Enable default animation with temporary visitor pause.
+  Depends on: T27.
+  Estimate: 25 minutes.
+  RFs: RF-13, RF-24, RF-25, RF-26, RF-30, RF-31.
+  Done when: Both artifacts initialize Live without persistence, begin visible motion without a click, honor reduced motion and manual pause, and restore defaults on reload, re-entry/history restoration, and theme-triggered artifact reload.
+
+- [x] T29 — Coordinate diagram visibility without overriding pause.
+  Depends on: T28.
+  Estimate: 20 minutes.
+  RFs: RF-9, RF-24, RF-25, RF-26, RF-31.
+  Done when: Validated parent/frame messaging suspends offscreen motion and resumes only eligible motion on return; manual pause survives scrolling, the sandbox remains unchanged, and navigation cleans up observers/listeners.
+
+- [x] T30 — Add explicit diagram readiness and runtime SVG fallback.
+  Depends on: T27, T29.
+  Estimate: 25 minutes.
+  RFs: RF-4, RF-9, RF-32, RF-33.
+  Done when: The local SVG remains visible until validated viewer readiness, appears with JavaScript disabled and on HTML/initialization failure, and is replaced without duplicate visible diagrams on valid readiness, including late readiness. Timeout starts near viewport request and follows the documented 8-second budget.
+
+- [x] T31 — Add focused behavior regressions and regeneration guidance.
+  Depends on: T26, T30.
+  Estimate: 25 minutes.
+  RFs: RF-2, RF-11, RF-21, RF-22, RF-23, RF-24, RF-25, RF-26, RF-29, RF-30, RF-31, RF-32, RF-33.
+  Done when: Existing tooling checks locale/media preservation, posters, one-click navigation, presentation lock, animation defaults/pause/reduced motion, preference non-persistence, and fallback failure scenarios; regeneration guidance records all local artifact adaptations without new dependencies.
+  Evidence: Automated checks cover locale/media parity and the readiness deadline. Chromium checks in both locales cover motion, reduced motion, scrolling, reload, browser back, missing or uninitialized HTML, disabled JavaScript, and late readiness. Browser back was verified without asserting that BFCache was used.
+
+- [x] T32 — Run final project tests.
+  Depends on: T31.
+  Estimate: 10 minutes.
+  RFs: RF-1 through RF-33.
+  Done when: `pnpm test` passes and actual runtime versions and any mismatch are recorded.
+
+- [x] T33 — Run the production build after tests.
+  Depends on: T32.
+  Estimate: 10 minutes.
+  RFs: RF-1 through RF-33.
+  Done when: `pnpm build` passes after `pnpm test`, including type/content validation and localized static route generation.
+
+- [x] T34 — Visually verify the entire VIDDS detail in both locales and themes.
+  Depends on: T33.
+  Estimate: 25 minutes.
+  RFs: RF-1, RF-2, RF-8, RF-13, RF-14, RF-18 through RF-33.
+  Done when: Production preview at 390px, 768px, 1280px, and 1440px demonstrates shared widths, left alignment, all retained visuals, readable flow, posters, locked presentation, live motion and temporary pause, reset on re-entry, and SVG fallback with scripting disabled or an unavailable/uninitialized iframe.
+  Evidence: Production preview was inspected in both locales and themes. At 390, 768, 1280 and 1440 pixels the page had no horizontal overflow and the stage was bounded to the shared container. Browser checks exercised the motion and fallback scenarios above; both case-study links navigated after one activation.
+
+- [x] T35 — Deliver the verified refinement in a scoped commit.
+  Depends on: T34.
+  Estimate: 10 minutes.
+  RFs: RF-1 through RF-33.
+  Done when: An English Conventional Commit contains only scoped changes; the handoff lists modified files, decisions, diagram update instructions, validation results, limitations, and a working local review URL/port. No push or deployment occurs.
+
+- [x] T36 — Add the approved conceptual safety illustration after the problem section.
+  Estimate: 20 minutes.
+  RFs: RF-2, RF-4, RF-34.
+  Done when: Both locales display the locally optimized WebP between the problem and objective with localized descriptive alternative text and a caption identifying it as conceptual; tests and build pass.
+
+- [x] T37 — Present the EAR equation once at the full VIDDS content width.
+  Estimate: 20 minutes.
+  RFs: RF-2, RF-19, RF-35.
+  Done when: Both locales retain the explanation without a duplicate plain-text equation, the MathML formula container fills the VIDDS width, and tests and build pass.
+
+- [x] T38 — Localize the static Spanish architecture fallback.
+  RFs: RF-2, RF-4, RF-32, RF-33.
+  Done when: The Spanish case study uses a Spanish SVG derived from the localized Archify artifact, both SVGs display their connectors correctly, and the regeneration guidance describes both fallbacks.
+
+- [x] T39 — Restart the readiness deadline on artifact reload.
+  RFs: RF-13, RF-33.
+  Done when: Reloading the viewer clears any previous readiness timer and starts a fresh eight-second deadline when near the viewport, while offscreen loads wait until they approach the viewport.

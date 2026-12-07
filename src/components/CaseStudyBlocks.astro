@@ -4,9 +4,10 @@ import type { CaseStudyBlock } from "@/content/projects"
 interface Props {
   sections: CaseStudyBlock[]
   contentsLabel: string
+  wide?: boolean
 }
 
-const { sections, contentsLabel } = Astro.props
+const { sections, contentsLabel, wide = false } = Astro.props
 const titledSections = sections.filter(
   (section): section is CaseStudyBlock & { title: string } => Boolean(section.title),
 )
@@ -71,8 +72,8 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
         ]}
       >
         {block.type === "text" && (
-          <div class="mx-auto max-w-2xl">
-            <h2 class="text-balance text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100">
+          <div class:list={[wide ? "w-full" : "mx-auto max-w-2xl"]}>
+            <h2 class:list={["text-balance text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100", wide && "max-w-[50rem]"]}>
               {block.title}
             </h2>
             <div class="mt-5 space-y-5">
@@ -84,8 +85,8 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
         )}
 
         {block.type === "list" && (
-          <div class="mx-auto max-w-2xl">
-            <h2 class="text-balance text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100">
+          <div class:list={[wide ? "w-full" : "mx-auto max-w-2xl"]}>
+            <h2 class:list={["text-balance text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100", wide && "max-w-[50rem]"]}>
               {block.title}
             </h2>
             {block.introduction && (
@@ -145,9 +146,14 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
               <video
                 controls
                 preload="metadata"
+                poster={block.video.poster}
+                width={block.video.width}
+                height={block.video.height}
+                style={block.video.width && block.video.height ? `--video-width: ${block.video.width}; --video-height: ${block.video.height}` : undefined}
                 aria-label={block.video.accessibleName}
                 class:list={[
                   "max-w-full bg-black",
+                  block.video.width && block.video.height && "case-study-video--sized",
                   block.video.orientation === "portrait"
                     ? "h-auto max-h-[75vh] w-auto object-contain md:max-h-[70vh]"
                     : "h-auto w-full",
@@ -163,7 +169,7 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
         )}
 
         {block.type === "formula" && block.formula.kind === "eyeAspectRatio" && (
-          <figure class="mx-auto max-w-3xl rounded-2xl border border-yellow-300 bg-yellow-50/80 p-6 shadow-sm md:p-8 dark:border-yellow-700 dark:bg-yellow-950/20">
+          <figure class:list={[wide ? "w-full" : "mx-auto max-w-3xl", "rounded-2xl border border-yellow-300 bg-yellow-50/80 p-6 shadow-sm md:p-8 dark:border-yellow-700 dark:bg-yellow-950/20"]}>
             <math
               xmlns="http://www.w3.org/1998/Math/MathML"
               display="block"
@@ -258,18 +264,17 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
                     sandbox="allow-scripts"
                     class="h-[38rem] w-full border-0 md:h-[46rem]"
                   ></iframe>
-                </div>
-                <noscript>
                   <img
+                    data-architecture-fallback
                     src={block.diagram.src}
                     alt={block.diagram.alt}
                     width={block.diagram.width}
                     height={block.diagram.height}
                     loading="lazy"
                     decoding="async"
-                    class="mx-auto h-auto max-h-[48rem] w-full object-contain"
+                    class="architecture-stage__fallback"
                   />
-                </noscript>
+                </div>
               </>
             ) : (
               <img
@@ -311,6 +316,79 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
 </article>
 
 <script>
+  let visibilityObserver: IntersectionObserver | undefined
+  let visibilityListeners: AbortController | undefined
+  let readinessObserver: IntersectionObserver | undefined
+  const readinessTimers = new Map<HTMLIFrameElement, number>()
+  const stageVisibility = new WeakMap<HTMLIFrameElement, boolean>()
+  const stageNearViewport = new WeakMap<HTMLIFrameElement, boolean>()
+  const startReadinessTimer = (frame: HTMLIFrameElement): void => {
+    if (frame.dataset.ready === "true" || readinessTimers.has(frame)) return
+    readinessTimers.set(frame, window.setTimeout(() => {
+      frame.dataset.ready = "timeout"
+      readinessTimers.delete(frame)
+    }, 8000))
+  }
+  const resetReadiness = (frame: HTMLIFrameElement): void => {
+    delete frame.dataset.ready
+    const timer = readinessTimers.get(frame)
+    if (timer !== undefined) window.clearTimeout(timer)
+    readinessTimers.delete(frame)
+    if (stageNearViewport.get(frame)) startReadinessTimer(frame)
+  }
+  const sendStageVisibility = (frame: HTMLIFrameElement): void => {
+    frame.contentWindow?.postMessage({ type: "vidds-visibility", visible: stageVisibility.get(frame) ?? false }, "*")
+  }
+
+  const observeArchitectureStages = (): void => {
+    visibilityObserver?.disconnect()
+    readinessObserver?.disconnect()
+    visibilityListeners?.abort()
+    readinessTimers.forEach((timer) => window.clearTimeout(timer))
+    readinessTimers.clear()
+    visibilityListeners = new AbortController()
+    const frames = document.querySelectorAll<HTMLIFrameElement>("[data-architecture-stage] iframe[data-archify-src]")
+    window.addEventListener("message", (event: MessageEvent) => {
+      if (!event.data || event.data.type !== "vidds-ready") return
+      frames.forEach((frame) => {
+        if (event.source === frame.contentWindow) {
+          frame.dataset.ready = "true"
+          const timer = readinessTimers.get(frame)
+          if (timer !== undefined) window.clearTimeout(timer)
+          readinessTimers.delete(frame)
+        }
+      })
+    }, { signal: visibilityListeners.signal })
+    if ("IntersectionObserver" in window) {
+      visibilityObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const frame = entry.target as HTMLIFrameElement
+          stageVisibility.set(frame, entry.isIntersecting)
+          sendStageVisibility(frame)
+        })
+      })
+      readinessObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          stageNearViewport.set(entry.target as HTMLIFrameElement, entry.isIntersecting)
+          if (entry.isIntersecting) {
+            startReadinessTimer(entry.target as HTMLIFrameElement)
+          }
+        })
+      }, { rootMargin: "300px" })
+    }
+    frames.forEach((frame) => {
+      stageVisibility.set(frame, !visibilityObserver)
+      frame.addEventListener("load", () => sendStageVisibility(frame), { signal: visibilityListeners?.signal })
+      visibilityObserver?.observe(frame)
+      if (readinessObserver) readinessObserver.observe(frame)
+      else {
+        stageNearViewport.set(frame, true)
+        startReadinessTimer(frame)
+      }
+      sendStageVisibility(frame)
+    })
+  }
+
   const synchronizeArchitectureStages = (): void => {
     const theme = document.documentElement.classList.contains("dark") ? "dark" : "light"
 
@@ -323,7 +401,10 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
         const artifactUrl = new URL(source, window.location.origin)
         artifactUrl.searchParams.set("theme", theme)
         artifactUrl.searchParams.set("present", "1")
-        if (frame.src !== artifactUrl.href) frame.src = artifactUrl.href
+        if (frame.src !== artifactUrl.href) {
+          resetReadiness(frame)
+          frame.src = artifactUrl.href
+        }
       })
   }
 
@@ -333,11 +414,26 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
     attributeFilter: ["class"],
   })
 
-  document.addEventListener("astro:page-load", synchronizeArchitectureStages)
+  document.addEventListener("astro:before-swap", () => {
+    visibilityObserver?.disconnect()
+    readinessObserver?.disconnect()
+    visibilityListeners?.abort()
+    readinessTimers.forEach((timer) => window.clearTimeout(timer))
+    readinessTimers.clear()
+  })
+  document.addEventListener("astro:page-load", () => {
+    observeArchitectureStages()
+    synchronizeArchitectureStages()
+  })
+  observeArchitectureStages()
   synchronizeArchitectureStages()
 </script>
 
 <style>
+  .case-study-video--sized {
+    aspect-ratio: var(--video-width) / var(--video-height);
+  }
+
   .case-study-article {
     border-bottom: 1px solid rgb(229 231 235);
   }
@@ -358,8 +454,25 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
   }
 
   .architecture-stage__viewport {
+    position: relative;
     overflow: hidden;
     border-radius: 1rem;
+  }
+
+  .architecture-stage__viewport iframe:not([data-ready="true"]) {
+    visibility: hidden;
+  }
+
+  .architecture-stage__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .architecture-stage__viewport iframe[data-ready="true"] + .architecture-stage__fallback {
+    display: none;
   }
 
   .case-study-callout[data-emphasis="decision"] {

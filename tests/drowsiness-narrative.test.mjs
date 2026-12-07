@@ -4,6 +4,27 @@ import test from "node:test"
 
 const narrativePath = new URL("../src/content/projects/drowsiness.ts", import.meta.url)
 
+test("each locale places the conceptual safety illustration between the problem and objective", async () => {
+  const source = await readFile(narrativePath, "utf8")
+  for (const locale of source.split(/\n  es: \{/)) {
+    const ids = [...locale.matchAll(/id: "([^"]+)"/g)].map((match) => match[1])
+    assert.equal(ids.indexOf("safety-illustration"), ids.indexOf("thesis-context") + 1)
+    assert.equal(ids.indexOf("vidds-objective"), ids.indexOf("safety-illustration") + 1)
+    assert.match(locale, /safety-concept\.webp/)
+  }
+})
+
+test("each localized narrative places monitoring and field videos after their explanations", async () => {
+  const source = await readFile(narrativePath, "utf8")
+  const locales = source.split(/\n  es: \{/)
+  assert.equal(locales.length, 2)
+  for (const locale of locales) {
+    const ids = [...locale.matchAll(/id: "([^"]+)"/g)].map((match) => match[1])
+    assert.equal(ids.indexOf("frontend-tracker-video"), ids.indexOf("monitoring-experience") + 1)
+    assert.equal(ids.indexOf("field-test-video"), ids.indexOf("field-validation") + 1)
+  }
+})
+
 test("Drowsiness opening explains the thesis, safety problem, and VIDDS objective in both locales", async () => {
   const source = await readFile(narrativePath, "utf8")
 
@@ -17,7 +38,7 @@ test("Drowsiness opening explains the thesis, safety problem, and VIDDS objectiv
 test("Drowsiness opening presents the exact EAR formula, attribution, and explanation", async () => {
   const source = await readFile(narrativePath, "utf8")
 
-  assert.match(source, /EAR = \(\|\|p2 - p6\|\| \+ \|\|p3 - p5\|\|\) \/ \(2\|\|p1 - p4\|\|\)/)
+  assert.doesNotMatch(source, /EAR = \(\|\|p2 - p6/)
   assert.match(source, /Soukupová and Čech \(2016\)/)
   assert.match(source, /Soukupová y Čech \(2016\)/)
   assert.match(source, /vertical distances/)

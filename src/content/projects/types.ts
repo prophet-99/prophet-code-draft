@@ -15,6 +15,9 @@ export interface CaseStudyDiagram extends CaseStudyMedia {
 
 export interface CaseStudyVideo {
   src: string
+  poster?: string
+  width?: number
+  height?: number
   orientation: "landscape" | "portrait"
   accessibleName: string
   caption: string
@@ -106,6 +109,13 @@ const assertMedia = (media: CaseStudyMedia, blockId: string): void => {
 }
 
 const assertVideo = (video: CaseStudyVideo, blockId: string): void => {
+  if (video.poster !== undefined && (!video.poster.startsWith("/") || video.poster.startsWith("//"))) {
+    throw new Error(`Case study block "${blockId}" requires a local video poster.`)
+  }
+  if ((video.width !== undefined || video.height !== undefined) &&
+      (!video.width || video.width <= 0 || !video.height || video.height <= 0)) {
+    throw new Error(`Case study block "${blockId}" requires positive video dimensions.`)
+  }
   if (
     !video.src.trim() ||
     !video.accessibleName.trim() ||

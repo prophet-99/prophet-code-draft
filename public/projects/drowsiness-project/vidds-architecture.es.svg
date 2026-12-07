@@ -1,0 +1,203 @@
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562 552" role="img" lang="es" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">Flujo de incidencias de VIDDS</title>
+        <desc id="archify-diagram-description">Un prototipo de tesis: de la captura de cámara al monitoreo de incidencias</desc>
+        <style>
+          svg { --mask: #ffffff; --grid: transparent; --text: #111827; --text-muted: #5b6474; --arrow: #64748b; --arrow-emphasis: #059669; --arrow-security: #b43b57; --arrow-dashed: #6d4fc2; --edge-label: #5b6474; --frontend-fill: rgba(34,211,238,.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52,211,153,.18); --backend-stroke: #059669; --database-fill: rgba(167,139,250,.2); --database-stroke: #7c3aed; --external-fill: rgba(148,163,184,.18); --external-stroke: #64748b; }
+          .a-default { fill: none; stroke: var(--arrow); } .a-emphasis { fill: none; stroke: var(--arrow-emphasis); }
+          .c-grid { stroke: var(--grid); fill: none; } .c-mask { fill: var(--mask); stroke: none; } .c-frontend { fill: var(--frontend-fill); stroke: var(--frontend-stroke); } .c-backend { fill: var(--backend-fill); stroke: var(--backend-stroke); } .c-database { fill: var(--database-fill); stroke: var(--database-stroke); } .c-external { fill: var(--external-fill); stroke: var(--external-stroke); } .t-primary { fill: var(--text); } .t-muted { fill: var(--text-muted); } .t-edge-default { fill: var(--edge-label); } .t-edge-emphasis { fill: var(--arrow-emphasis); } .m-default { fill: var(--arrow); } .m-emphasis { fill: var(--arrow-emphasis); } .m-security { fill: var(--arrow-security); } .m-dashed { fill: var(--arrow-dashed); } .semantic-sigil { fill: none; stroke: currentColor; stroke-width: 1.15px; stroke-linecap: round; stroke-linejoin: round; } .semantic-sigil .sigil-fill { fill: currentColor; stroke: none; } .s-frontend { color: var(--frontend-stroke); } .s-backend { color: var(--backend-stroke); } .s-database { color: var(--database-stroke); } .s-external { color: var(--external-stroke); }
+        </style>
+        <!-- Definitions -->
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <style>
+          svg[data-node-ui] [data-node-id] > rect:not(.c-mask) { stroke-width: 1.25px; }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-backend { fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-database { fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-cloud { fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-security { fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-messagebus { fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-external { fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask)); }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none; }
+          svg[data-node-ui] .c-security-group { stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke)); }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4 3; }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: var(--lane-stroke); stroke-dasharray: none; }
+          svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: .8px; }
+          svg[data-node-ui] [data-composition-frame-kind="security-group"] > [data-graph-role="structural-frame-label-mask"] { fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask)); }
+          svg[data-node-ui] .phase-rule { opacity: .5; stroke-dasharray: none; }
+          svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: .75px; }
+          svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px; }
+          svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 2px; }
+          svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }
+        </style>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- Boundaries (behind everything) -->
+
+
+        <!-- Connection paths (before components for correct z-order) -->
+        <g data-graph-role="automatic-crossover" style="--step:0">
+          <path data-graph-role="automatic-crossover-underlay" d="M 406 100 L 406 168" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="camera" data-edge-to="edge-detection" data-edge-label="fotogramas de cámara" data-edge-key="0" data-edge-id="camera-frames" data-composition-points="406,100;406,168" data-composition-crossover="halo" data-composition-independent="true" d="M 406 100 L 406 168" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:1">
+          <path data-graph-role="automatic-crossover-underlay" d="M 290 212 L 181 212 Q 173 212 173 220 L 173 296" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="edge-detection" data-edge-to="driver-alert" data-edge-label="cuando se cumple la condición EAR" data-edge-key="1" data-edge-id="local-alert" data-composition-points="290,212;173,212;173,296" data-composition-crossover="halo" data-composition-independent="true" d="M 290 212 L 181 212 Q 173 212 173 220 L 173 296" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:2">
+          <path data-graph-role="automatic-crossover-underlay" d="M 406 228 L 406 296" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="edge-detection" data-edge-to="incident-api" data-edge-label="incidencia + coordenadas · HTTP POST" data-edge-key="2" data-edge-id="incident-report" data-composition-points="406,228;406,296" data-composition-crossover="halo" data-composition-independent="true" d="M 406 228 L 406 296" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:3">
+          <path data-graph-role="automatic-crossover-underlay" d="M 306 356 L 306 380 Q 306 388 298 388 L 226 388 Q 218 388 218 396 L 218 420" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="incident-api" data-edge-to="incident-store" data-edge-label="persistir incidencia" data-edge-key="3" data-edge-id="persist-incident" data-composition-points="306,356;306,388;218,388;218,420" data-composition-crossover="halo" data-composition-independent="true" d="M 306 356 L 306 380 Q 306 388 298 388 L 226 388 Q 218 388 218 396 L 218 420" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:4">
+          <path data-graph-role="automatic-crossover-underlay" d="M 417 356 L 417 424" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="incident-api" data-edge-to="monitoring-dashboard" data-edge-label="STOMP /topic/statistics" data-edge-key="4" data-edge-id="live-notification" data-composition-points="417,356;417,424" data-composition-crossover="halo" data-composition-independent="true" d="M 417 356 L 417 424" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:5">
+          <path data-graph-role="automatic-crossover-underlay" d="M 399 424 L 399 356" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="monitoring-dashboard" data-edge-to="incident-api" data-edge-label="consultar incidencias · REST" data-edge-key="5" data-edge-id="incident-query" data-composition-points="399,424;399,356" data-composition-crossover="halo" data-composition-independent="true" d="M 399 424 L 399 356" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- Components -->
+        <g id="node-camera" data-node-id="camera" data-node-label="Captura de cámara" tabindex="0" role="button" aria-label="Enfocar Captura de cámara, Prototipo vehicular, Componente de arquitectura" aria-pressed="false" data-node-kind="external" data-node-sublabel="Prototipo vehicular" data-node-context="Componente de arquitectura">
+          <title>Captura de cámara · Prototipo vehicular · Componente de arquitectura</title>
+          <rect x="290" y="40" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="290" y="40" width="232" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(296 46) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="406" y="68" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Captura de cámara</text>
+        <text data-detail="context" x="406" y="84" class="t-muted" font-size="10.5" text-anchor="middle">Prototipo vehicular</text>
+        </g>
+
+        <g id="node-edge-detection" data-node-id="edge-detection" data-node-label="Detección embebida" tabindex="0" role="button" aria-label="Enfocar Detección embebida, Python · OpenCV · MediaPipe · EAR, Componente de arquitectura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Python · OpenCV · MediaPipe · EAR" data-node-context="Componente de arquitectura">
+          <title>Detección embebida · Python · OpenCV · MediaPipe · EAR · Componente de arquitectura</title>
+          <rect x="290" y="168" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="290" y="168" width="232" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(296 174) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="406" y="196" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Detección embebida</text>
+        <text data-detail="context" x="406" y="212" class="t-muted" font-size="10.5" text-anchor="middle">Python · OpenCV · MediaPipe · EAR</text>
+        </g>
+
+        <g id="node-driver-alert" data-node-id="driver-alert" data-node-label="Alerta audible" tabindex="0" role="button" aria-label="Enfocar Alerta audible, Aviso local al conductor, Componente de arquitectura" aria-pressed="false" data-node-kind="external" data-node-sublabel="Aviso local al conductor" data-node-context="Componente de arquitectura">
+          <title>Alerta audible · Aviso local al conductor · Componente de arquitectura</title>
+          <rect x="85" y="296" width="176" height="60" rx="8" class="c-mask"/>
+          <rect x="85" y="296" width="176" height="60" rx="8" class="c-external" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(91 302) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="173" y="324" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Alerta audible</text>
+        <text data-detail="context" x="173" y="340" class="t-muted" font-size="10.5" text-anchor="middle">Aviso local al conductor</text>
+        </g>
+
+        <g id="node-incident-api" data-node-id="incident-api" data-node-label="API de incidencias" tabindex="0" role="button" aria-label="Enfocar API de incidencias, Spring Boot, Componente de arquitectura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Spring Boot" data-node-context="Componente de arquitectura">
+          <title>API de incidencias · Spring Boot · Componente de arquitectura</title>
+          <rect x="290" y="296" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="290" y="296" width="232" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(296 302) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="406" y="324" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">API de incidencias</text>
+        <text data-detail="context" x="406" y="340" class="t-muted" font-size="10.5" text-anchor="middle">Spring Boot</text>
+        </g>
+
+        <g id="node-incident-store" data-node-id="incident-store" data-node-label="Almacén de incidencias" tabindex="0" role="button" aria-label="Enfocar Almacén de incidencias, MongoDB, Componente de arquitectura" aria-pressed="false" data-node-kind="database" data-node-sublabel="MongoDB" data-node-context="Componente de arquitectura">
+          <title>Almacén de incidencias · MongoDB · Componente de arquitectura</title>
+          <rect x="40" y="420" width="194" height="60" rx="8" class="c-mask"/>
+          <rect x="40" y="420" width="194" height="60" rx="8" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(46 426) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="137" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Almacén de incidencias</text>
+        <text data-detail="context" x="137" y="464" class="t-muted" font-size="10.5" text-anchor="middle">MongoDB</text>
+        </g>
+
+        <g id="node-monitoring-dashboard" data-node-id="monitoring-dashboard" data-node-label="Dashboard de monitoreo" tabindex="0" role="button" aria-label="Enfocar Dashboard de monitoreo, Angular · actualizaciones en vivo, Componente de arquitectura" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Angular · actualizaciones en vivo" data-node-context="Componente de arquitectura">
+          <title>Dashboard de monitoreo · Angular · actualizaciones en vivo · Componente de arquitectura</title>
+          <rect x="290" y="424" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="290" y="424" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(296 430) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="406" y="452" class="t-primary" font-size="13.9" font-weight="600" text-anchor="middle">Dashboard de monitoreo</text>
+        <text data-detail="context" x="406" y="468" class="t-muted" font-size="10.5" text-anchor="middle">Angular · actualizaciones en vivo</text>
+        </g>
+
+        <!-- Connection labels -->
+        <g data-detail="context" data-edge-from="camera" data-edge-to="edge-detection" data-edge-label="fotogramas de cámara" data-edge-key="0" data-edge-id="camera-frames">
+          <rect x="294" y="127" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="347" y="137" class="t-edge-emphasis" font-size="8" text-anchor="middle">fotogramas de cámara</text>
+        </g>
+        <g data-detail="context" data-edge-from="edge-detection" data-edge-to="driver-alert" data-edge-label="cuando se cumple la condición EAR" data-edge-key="1" data-edge-id="local-alert">
+          <rect x="105.3" y="197.22222222222194" width="168.4" height="14" rx="3" class="c-mask"/>
+          <text x="189.5" y="207.22222222222194" class="t-edge-default" font-size="8" text-anchor="middle">cuando se cumple la condición EAR</text>
+        </g>
+        <g data-detail="context" data-edge-from="edge-detection" data-edge-to="incident-api" data-edge-label="incidencia + coordenadas · HTTP POST" data-edge-key="2" data-edge-id="incident-report">
+          <rect x="217.20000000000005" y="255" width="182.79999999999998" height="14" rx="3" class="c-mask"/>
+          <text x="308.6" y="265" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="178.79999999999998" lengthAdjust="spacingAndGlyphs" text-anchor="middle">incidencia + coordenadas · HTTP POST</text>
+        </g>
+        <g data-detail="context" data-edge-from="incident-api" data-edge-to="incident-store" data-edge-label="persistir incidencia" data-edge-key="3" data-edge-id="persist-incident">
+          <rect x="111.97674418604642" y="377.6666666666661" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="164.9767441860464" y="387.6666666666661" class="t-edge-default" font-size="10" font-weight="500" textLength="102" lengthAdjust="spacingAndGlyphs" text-anchor="middle">persistir incidencia</text>
+        </g>
+        <g data-detail="context" data-edge-from="incident-api" data-edge-to="monitoring-dashboard" data-edge-label="STOMP /topic/statistics" data-edge-key="4" data-edge-id="live-notification">
+          <rect x="423" y="383" width="120.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="483.2" y="393" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="116.39999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle">STOMP /topic/statistics</text>
+        </g>
+        <g data-detail="context" data-edge-from="monitoring-dashboard" data-edge-to="incident-api" data-edge-label="consultar incidencias · REST" data-edge-key="5" data-edge-id="incident-query">
+          <rect x="253.32847682119174" y="394" width="144.4" height="14" rx="3" class="c-mask"/>
+          <text x="325.52847682119176" y="404" class="t-edge-default" font-size="10" font-weight="500" textLength="140.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">consultar incidencias · REST</text>
+        </g>
+
+        <!-- Boundary labels (foreground masks keep routes out of titles) -->
+
+
+        <!-- Legend -->
+        <g data-legend="" data-legend-bridge="">
+          <text x="40" y="516" class="t-primary" font-size="12" font-weight="650">Leyenda</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="536" data-legend-width="93">
+            <rect x="40" y="527" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="536" class="t-muted" font-size="10" font-weight="500">Frontend</text>
+          </g>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="155" data-legend-baseline="536" data-legend-width="87">
+            <rect x="155" y="527" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="177" y="536" class="t-muted" font-size="10" font-weight="500">Backend</text>
+          </g>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Base de datos" data-legend-x="264" data-legend-baseline="536" data-legend-width="124">
+            <rect x="264" y="527" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="286" y="536" class="t-muted" font-size="10" font-weight="500">Base de datos</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="Externo" data-legend-x="410" data-legend-baseline="536" data-legend-width="87">
+            <rect x="410" y="527" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="432" y="536" class="t-muted" font-size="10" font-weight="500">Externo</text>
+          </g>
+        </g>
+      </svg>

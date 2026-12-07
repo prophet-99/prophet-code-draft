@@ -23,3 +23,8 @@ bun.*
 
 package-lock.json
 TODO.md
+
+# Local browser verification artifacts
+.playwright-cli/
+output/
+scripts/verify-vidds-*.playwright.js

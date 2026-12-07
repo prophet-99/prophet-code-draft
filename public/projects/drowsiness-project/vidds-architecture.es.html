@@ -8650,7 +8650,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        viewer signals without discarding their static meaning.
        ============================================================ */
     Archify.motionGovernor = (function () {
-      var STORAGE_KEY = 'archify-motion';
       var html = document.documentElement;
       var svg = document.querySelector('.diagram-container svg');
       var btn = document.getElementById('btn-motion');
@@ -9184,15 +9183,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
 
-      function readStored() {
-        try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
-      }
-      function writeStored() {
-        try {
-          if (readerPaused) localStorage.removeItem(STORAGE_KEY);
-          else localStorage.setItem(STORAGE_KEY, 'live');
-        } catch (_) {}
-      }
       function reducedMotion() {
         return !rendering && !!(motionQuery && motionQuery.matches);
       }
@@ -9245,7 +9235,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function setPaused(next, options) {
         options = options || {};
         readerPaused = !!next;
-        if (options.persist !== false) writeStored();
         render();
         return readerPaused;
       }
@@ -9341,8 +9330,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       createFlows();
       html.setAttribute('data-motion-capable', 'true');
       btn.hidden = false;
-      readerPaused = readStored() !== 'live';
+      readerPaused = false;
       btn.addEventListener('click', function () { setPaused(!readerPaused); });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) setPaused(false);
+      });
       if (motionQuery) {
         if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', render);
         else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(render);
@@ -14136,6 +14128,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function setActive(next, options) {
         options = options || {};
         next = Boolean(next);
+        // VIDDS keeps presentation inside its bounded portfolio stage.
+        if (!next && active()) return true;
         if (next === active()) {
           render(next);
           return next;
@@ -14167,6 +14161,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function toggle() { return setActive(!active()); }
 
       render(active());
+      btn.hidden = true;
+      btn.style.display = 'none';
       btn.addEventListener('click', toggle);
 
       return {
@@ -16569,6 +16565,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         Archify.presentation.exit();
       }
     });
+    (function () {
+      var releaseOffscreen = null;
+      window.addEventListener('message', function (event) {
+        if (event.source !== window.parent || !event.data || event.data.type !== 'vidds-visibility' || typeof event.data.visible !== 'boolean') return;
+        if (!event.data.visible && !releaseOffscreen) releaseOffscreen = Archify.motionGovernor.suspend('stage-offscreen');
+        if (event.data.visible && releaseOffscreen) { releaseOffscreen(); releaseOffscreen = null; }
+      });
+    })();
+    if (window.parent !== window) window.parent.postMessage({ type: 'vidds-ready' }, '*');
   </script>
 </body>
 </html>

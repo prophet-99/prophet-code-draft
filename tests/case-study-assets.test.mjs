@@ -6,6 +6,7 @@ const root = new URL("../", import.meta.url)
 
 const requiredAssets = [
   "public/projects/drowsiness-project/showcase.webp",
+  "public/projects/drowsiness-project/safety-concept.webp",
   "public/projects/drowsiness-project/mediapipe-face-mesh.gif",
   "public/projects/drowsiness-project/vidds-components.webp",
   "public/projects/drowsiness-project/vidds.webp",

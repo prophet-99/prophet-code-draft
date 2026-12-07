@@ -13,12 +13,22 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "image",
+        id: "safety-illustration",
+        image: {
+          src: "/projects/drowsiness-project/safety-concept.webp",
+          alt: "Conceptual illustration of a driver with facial landmarks and a drowsiness warning",
+          width: 1400,
+          height: 788,
+          caption: "Conceptual illustration of driver monitoring and a drowsiness warning.",
+        },
+      },
+      {
         type: "text",
         id: "vidds-objective",
         title: "VIDDS: deep learning and IoT working together",
         paragraphs: [
           "The objective was to build and evaluate a system that detects possible driver drowsiness with deep learning and IoT, alerts the driver, records the incident, and makes it visible through a real-time monitoring platform. The result was VIDDS: the Very Intelligent Drowsiness Detection System.",
-          "VIDDS connects facial analysis, embedded computing, physical hardware, location tracking, backend services, MongoDB persistence, and an Angular monitoring dashboard. Its purpose is to help prevent accidents and the avoidable loss of drivers' lives.",
         ],
       },
       {
@@ -51,7 +61,7 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         title: "The detection principle: Eye Aspect Ratio",
         paragraphs: [
           "The project uses the Eye Aspect Ratio (EAR), a scalar derived from six facial landmarks around an eye. The method is based on the work of Tereza Soukupová and Jan Čech (2016), whose real-time blink-detection research observes that EAR remains relatively stable while an eye is open and approaches zero as it closes.",
-          "The formula is EAR = (||p2 - p6|| + ||p3 - p5||) / (2||p1 - p4||). Its numerator adds the vertical distances between the eyelids, while its denominator measures the horizontal eye width. A lower value therefore indicates a more closed eye.",
+          "The numerator adds the vertical distances between the eyelids, while the denominator measures the horizontal eye width. A lower value therefore indicates a more closed eye.",
           "VIDDS applies this mathematical signal through its configured prototype rule. The system treats its configured zero-state condition as a possible drowsiness incident; this is an engineering rule for the prototype, not a universal or clinical diagnosis.",
         ],
       },
@@ -70,7 +80,6 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         title: "From facial landmarks to an eye signal",
         paragraphs: [
           "The detection flow begins with MediaPipe FaceMesh. The embedded Python application uses the model to track the driver's face and identify the landmarks around each eye that are required for the EAR calculation.",
-          "This tracking stage turns camera frames into stable landmark coordinates. The program can then continuously evaluate the eye state before deciding whether the configured drowsiness condition has occurred.",
         ],
       },
       {
@@ -156,6 +165,20 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "video",
+        id: "frontend-tracker-video",
+        title: "The incident reaches the monitoring platform",
+        video: {
+          src: "/projects/drowsiness-project/frontend-tracker.mp4",
+          width: 1920,
+          height: 1004,
+          poster: "/projects/drowsiness-project/frontend-tracker-poster.webp",
+          orientation: "landscape",
+          accessibleName: "Real-time VIDDS incident tracking dashboard",
+          caption: "The Angular dashboard shows the reported incident, its map location, and its operational context in real time.",
+        },
+      },
+      {
         type: "text",
         id: "field-validation",
         title: "Field validation in a real vehicle",
@@ -165,24 +188,27 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
-        type: "text",
-        id: "learning-outcome",
-        title: "Result and learning",
-        paragraphs: [
-          "The field validation connected the physical warning, incident report, persistence, and monitoring interface in a real vehicle scenario. The main learning was that an AI safety prototype gains value when its detection rule, local response, and operational visibility are designed as one system.",
-        ],
-      },
-      {
         type: "video",
         id: "field-test-video",
         title: "VIDDS in a real vehicle",
         video: {
           src: "/projects/drowsiness-project/vidds-demo.mp4",
+          width: 480,
+          height: 848,
+          poster: "/projects/drowsiness-project/vidds-demo-poster.webp",
           orientation: "portrait",
           accessibleName: "VIDDS field test in a real vehicle",
           caption:
             "The field test connects simulated drowsiness, the physical alert, GPS reporting, and incident registration.",
         },
+      },
+      {
+        type: "text",
+        id: "learning-outcome",
+        title: "Result and learning",
+        paragraphs: [
+          "The main learning was that an AI safety prototype gains value when its detection rule, local response, and operational visibility are designed as one system.",
+        ],
       },
       {
         type: "list",
@@ -198,18 +224,6 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
           "Performance checks intended to prevent the map from freezing the interface while incidents were displayed or updated.",
         ],
       },
-      {
-        type: "video",
-        id: "frontend-tracker-video",
-        title: "The incident reaches the monitoring platform",
-        video: {
-          src: "/projects/drowsiness-project/frontend-tracker.mp4",
-          orientation: "landscape",
-          accessibleName: "Real-time VIDDS incident tracking dashboard",
-          caption:
-            "The Angular dashboard shows the reported incident, its map location, and its operational context in real time.",
-        },
-      },
     ],
   },
   es: {
@@ -224,12 +238,22 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "image",
+        id: "safety-illustration",
+        image: {
+          src: "/projects/drowsiness-project/safety-concept.webp",
+          alt: "Ilustración conceptual de un conductor con puntos faciales y una alerta de somnolencia",
+          width: 1400,
+          height: 788,
+          caption: "Ilustración conceptual del monitoreo del conductor y una alerta de somnolencia.",
+        },
+      },
+      {
         type: "text",
         id: "vidds-objective",
         title: "VIDDS: deep learning e IoT trabajando juntos",
         paragraphs: [
           "El objetivo fue construir y evaluar un sistema que detectara una posible somnolencia del conductor mediante deep learning e IoT, alertara al conductor, registrara el incidente y lo hiciera visible en una plataforma de monitoreo en tiempo real. El resultado fue VIDDS: Very Intelligent Drowsiness Detection System.",
-          "VIDDS conecta análisis facial, computación embebida, hardware físico, rastreo de ubicación, servicios backend, persistencia en MongoDB y un panel de monitoreo en Angular. Su propósito es ayudar a prevenir accidentes y la pérdida evitable de vidas de conductores.",
         ],
       },
       {
@@ -246,12 +270,12 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         id: "architecture-diagram",
         title: "Arquitectura de VIDDS de un vistazo",
         diagram: {
-          src: "/projects/drowsiness-project/vidds-architecture.svg",
+          src: "/projects/drowsiness-project/vidds-architecture.es.svg",
           interactiveSrc: "/projects/drowsiness-project/vidds-architecture.es.html",
           interactiveTitle: "Diagrama interactivo de la arquitectura de VIDDS",
           alt: "Arquitectura de VIDDS desde la captura de cámara hasta el monitoreo de incidencias",
-          width: 513,
-          height: 560,
+          width: 562,
+          height: 552,
           caption:
             "La alerta local y el reporte a la plataforma parten de la detección embebida; el dashboard recibe una notificación en vivo y consulta las incidencias almacenadas.",
         },
@@ -262,7 +286,7 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         title: "El principio de detección: Eye Aspect Ratio",
         paragraphs: [
           "El proyecto utiliza Eye Aspect Ratio (EAR), un valor escalar derivado de seis puntos de referencia faciales alrededor de un ojo. El método se basa en el trabajo de Tereza Soukupová y Jan Čech (2016), cuya investigación de detección de parpadeo en tiempo real observa que el EAR permanece relativamente estable mientras el ojo está abierto y se aproxima a cero cuando se cierra.",
-          "La fórmula es EAR = (||p2 - p6|| + ||p3 - p5||) / (2||p1 - p4||). El numerador suma las distancias verticales entre los párpados, mientras que el denominador mide el ancho horizontal del ojo. Por ello, un valor menor indica que el ojo está más cerrado.",
+          "El numerador suma las distancias verticales entre los párpados, mientras que el denominador mide el ancho horizontal del ojo. Por ello, un valor menor indica que el ojo está más cerrado.",
           "VIDDS aplica esta señal matemática mediante la regla configurada para el prototipo. El sistema interpreta su condición configurada de estado cero como un posible incidente de somnolencia; se trata de una regla de ingeniería del prototipo, no de un diagnóstico universal ni clínico.",
         ],
       },
@@ -281,7 +305,6 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         title: "De los puntos faciales a una señal ocular",
         paragraphs: [
           "El flujo de detección comienza con MediaPipe FaceMesh. La aplicación embebida en Python utiliza el modelo para rastrear el rostro del conductor e identificar los puntos alrededor de cada ojo necesarios para calcular el EAR.",
-          "Esta etapa de rastreo convierte los fotogramas de la cámara en coordenadas estables. Luego, el programa puede evaluar continuamente el estado de los ojos antes de decidir si ocurrió la condición de somnolencia configurada.",
         ],
       },
       {
@@ -367,6 +390,20 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
+        type: "video",
+        id: "frontend-tracker-video",
+        title: "El incidente llega a la plataforma de monitoreo",
+        video: {
+          src: "/projects/drowsiness-project/frontend-tracker.mp4",
+          width: 1920,
+          height: 1004,
+          poster: "/projects/drowsiness-project/frontend-tracker-poster.webp",
+          orientation: "landscape",
+          accessibleName: "Dashboard de VIDDS rastreando incidentes en tiempo real",
+          caption: "El dashboard en Angular muestra en tiempo real el incidente reportado, su ubicación en el mapa y su contexto operativo.",
+        },
+      },
+      {
         type: "text",
         id: "field-validation",
         title: "Validación de campo en un vehículo real",
@@ -376,24 +413,27 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
         ],
       },
       {
-        type: "text",
-        id: "learning-outcome",
-        title: "Resultado y aprendizaje",
-        paragraphs: [
-          "La validación de campo conectó la alerta física, el reporte de incidencia, la persistencia y la interfaz de monitoreo en un escenario de vehículo real. El aprendizaje principal fue que un prototipo de seguridad con IA gana valor cuando su regla de detección, respuesta local y visibilidad operativa se diseñan como un solo sistema.",
-        ],
-      },
-      {
         type: "video",
         id: "field-test-video",
         title: "VIDDS en un vehículo real",
         video: {
           src: "/projects/drowsiness-project/vidds-demo.mp4",
+          width: 480,
+          height: 848,
+          poster: "/projects/drowsiness-project/vidds-demo-poster.webp",
           orientation: "portrait",
           accessibleName: "Prueba de campo de VIDDS en un vehículo real",
           caption:
             "La prueba de campo conecta la somnolencia simulada, la alerta física, el reporte GPS y el registro del incidente.",
         },
+      },
+      {
+        type: "text",
+        id: "learning-outcome",
+        title: "Resultado y aprendizaje",
+        paragraphs: [
+          "El aprendizaje principal fue que un prototipo de seguridad con IA gana valor cuando su regla de detección, respuesta local y visibilidad operativa se diseñan como un solo sistema.",
+        ],
       },
       {
         type: "list",
@@ -408,18 +448,6 @@ export const drowsinessCaseStudy = defineCaseStudyContent({
           "Evaluación de la interactividad del mapa con Lighthouse y mediciones personalizadas.",
           "Comprobaciones de rendimiento orientadas a evitar que el mapa congelara la interfaz mientras los incidentes se mostraban o actualizaban.",
         ],
-      },
-      {
-        type: "video",
-        id: "frontend-tracker-video",
-        title: "El incidente llega a la plataforma de monitoreo",
-        video: {
-          src: "/projects/drowsiness-project/frontend-tracker.mp4",
-          orientation: "landscape",
-          accessibleName: "Dashboard de VIDDS rastreando incidentes en tiempo real",
-          caption:
-            "El dashboard en Angular muestra en tiempo real el incidente reportado, su ubicación en el mapa y su contexto operativo.",
-        },
       },
     ],
   },
