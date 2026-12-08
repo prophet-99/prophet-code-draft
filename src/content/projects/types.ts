@@ -36,10 +36,12 @@ interface CaseStudyBlockBase {
   title?: string
 }
 
+type CaseStudyParagraph = string | { before: string; emphasis: string; after: string }
+
 export interface CaseStudyTextBlock extends CaseStudyBlockBase {
   type: "text"
   title: string
-  paragraphs: [string, ...string[]]
+  paragraphs: [CaseStudyParagraph, ...CaseStudyParagraph[]]
 }
 
 export interface CaseStudyListBlock extends CaseStudyBlockBase {

@@ -78,7 +78,11 @@ const getUntitledSectionLabel = (block: CaseStudyBlock): string | undefined => {
             </h2>
             <div class="mt-5 space-y-5">
               {block.paragraphs.map((paragraph) => (
-                <p class="text-base leading-8 text-gray-700 md:text-lg dark:text-gray-300">{paragraph}</p>
+                <p class="text-base leading-8 text-gray-700 md:text-lg dark:text-gray-300">
+                  {typeof paragraph === "string" ? paragraph : (
+                    <Fragment>{paragraph.before}<strong>{paragraph.emphasis}</strong>{paragraph.after}</Fragment>
+                  )}
+                </p>
               ))}
             </div>
           </div>

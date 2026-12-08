@@ -22,7 +22,9 @@ test("Event Relay ships equivalent bilingual architecture metadata and local med
 
   for (const asset of [
     "consistency-problem.webp",
+    "consistency-problem.es.webp",
     "sqs-adapter.webp",
+    "sqs-adapter.es.webp",
     "notification-strategy.webp",
     "aws-serverless-evolution.webp",
     "showcase.webp",
@@ -35,6 +37,14 @@ test("Event Relay ships equivalent bilingual architecture metadata and local med
   }
 
   assert.match(source, /id: "architecture-diagram"/)
+  for (const stem of ["consistency-problem", "sqs-adapter"]) {
+    const matches = [...source.matchAll(new RegExp(`id: "${stem}", image: \\{ src: "([^"]+)", alt: "([^"]+)",[^\\n]*caption: "([^"]+)"`, "g"))]
+    assert.equal(matches.length, 2)
+    assert.equal(matches[0][1], `/projects/event-relay-project/${stem}.webp`)
+    assert.equal(matches[1][1], `/projects/event-relay-project/${stem}.es.webp`)
+    assert.notEqual(matches[0][2], matches[1][2])
+    assert.notEqual(matches[0][3], matches[1][3])
+  }
   assert.match(source, /interactiveSrc: "\/projects\/event-relay-project\/event-relay-architecture\.en\.html"/)
   assert.match(source, /interactiveSrc: "\/projects\/event-relay-project\/event-relay-architecture\.es\.html"/)
   assert.match(source, /simulated channel strategy/i)
