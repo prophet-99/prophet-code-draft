@@ -19,7 +19,7 @@ test("Event Relay identifies LocalStack as its local AWS service emulator", asyn
   assert.match(source, /import AwsIcon from "@\/components\/icons\/Aws\.astro"/)
   assert.match(source, /LOCALSTACK: \{[\s\S]*name: "LocalStack \(AWS\)"/)
   assert.match(source, /LOCALSTACK: \{[\s\S]*icon: AwsIcon/)
-  assert.match(source, /tags: \[TAGS\.PYTHON, TAGS\.POSTGRESQL, TAGS\.LOCALSTACK\]/)
+  assert.match(source, /tags: \[[^\]]*TAGS\.LOCALSTACK[^\]]*\]/)
 })
 
 test("Drowsiness resources include three repositories and the thesis reference", async () => {

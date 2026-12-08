@@ -4,6 +4,14 @@
 
 The original plan was approved for task generation. This revised plan incorporates the six clarification topics and the authorized About Me portrait compatibility scope; it awaits renewed user approval before implementation. This document does not record completed implementation or validation.
 
+### Storytelling amendment — AWS evolution
+
+The user approved a second, narrowly scoped revision after the original delivery. Event Relay is not a learning replica: it is a small public implementation that demonstrates the transactional-outbox and worker mechanisms the author implemented at larger scale for a visa application serving a European government entity. Keep the entity and topology anonymous.
+
+The public repository remains the PostgreSQL/SQS/LocalStack implementation already evidenced in its interactive diagram. Add a clearly separate professional-evolution narrative and generated conceptual visual that explains the later move toward AWS Lambda, DynamoDB, and DynamoDB Streams. The AWS visual must visibly identify Lambda and DynamoDB with recognizable service symbols, cite AWS Prescriptive Guidance for the CDC/outbox relationship, and state that it is contextual rather than implemented here. Replace the now-irrelevant Alembic/PostgreSQL migrations image; do not add AWS services to the interactive implementation diagram.
+
+Implementation files: `src/content/projects/event-relay.ts` (bilingual copy and media metadata), `public/projects/event-relay-project/aws-serverless-evolution.webp` (new generated asset), `tests/event-relay-case-study.test.mjs` (content and asset contract), `docs/architecture/README.md` (AWS source, image provenance, and evidence revision), and this specification's traceability documents. Remove the superseded migrations asset after its consumer reference is replaced. Run the required Node 18.20.8 test/build gates and inspect both localized routes.
+
 Deliver an English/Spanish Event Relay case study centered on the transactional outbox, using the final VIDDS article and Architecture Stage experience. Add one project-catalog entry, three generated narrative illustrations, a fourth generated cover, and localized interactive/local fallback diagrams. Do not modify the backend or provision services.
 
 ## Repository findings

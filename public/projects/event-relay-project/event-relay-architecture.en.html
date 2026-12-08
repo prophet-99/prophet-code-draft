@@ -6204,11 +6204,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span id="present-label">Present</span>
     </button>
     </div>
-    <button id="code-analysis-info" class="analysis-entry" type="button"
-            aria-haspopup="dialog" aria-expanded="false" aria-controls="code-analysis-dialog">
-      <span class="analysis-entry-icon" aria-hidden="true"></span>
-      <span>Code Analysis</span>
-    </button>
     <div class="export-wrap">
       <button id="btn-export" type="button"
               title="Export diagram (E)"
@@ -6262,7 +6257,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>Event Relay: transactional outbox flow</h1>
       </div>
-      <p class="subtitle">A learning replica: persist first, publish asynchronously</p>
+      <p class="subtitle">A public implementation: persist first, publish asynchronously</p>
     </div>
 
 
@@ -6274,7 +6269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
       <svg viewBox="0 0 793 768" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">Event Relay: transactional outbox flow</title>
-        <desc id="archify-diagram-description">A learning replica: persist first, publish asynchronously</desc>
+        <desc id="archify-diagram-description">A public implementation: persist first, publish asynchronously</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6720,38 +6715,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 
 
-  <dialog id="code-analysis-dialog" class="no-print" aria-labelledby="code-analysis-title">
-    <header class="analysis-info-header">
-      <span class="analysis-info-mark" aria-hidden="true"></span>
-      <div class="analysis-info-heading">
-        <h2 id="code-analysis-title">Architecture Diagnosis</h2>
-        <p class="analysis-info-badge">Built into Archify, runs locally</p>
-      </div>
-      <form method="dialog">
-        <button class="analysis-info-close" type="submit" aria-label="Close" autofocus><span class="analysis-info-glyph" aria-hidden="true"></span></button>
-      </form>
-    </header>
-    <ul class="analysis-info-features">
-      <li data-feature="star"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Radial star map</strong> <span>Explore dependencies across files and functions in a radial star map.</span></span></li>
-      <li data-feature="model"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Rotatable 3D model</strong> <span>Rotate a 3D model to see how modules connect.</span></span></li>
-      <li data-feature="counts"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Issues per component</strong> <span>See issue counts on each component in this diagram, including the most crowded areas, dependency cycles, and dependencies the diagram doesn’t show.</span></span></li>
-      <li data-feature="fix"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Source and AI fixes</strong> <span>Open the source behind each finding and hand it to an AI as a fix task.</span></span></li>
-    </ul>
-    <section class="analysis-info-start">
-      <p class="analysis-info-ask">Ask your AI assistant:</p>
-      <div class="analysis-info-bubble">
-        <div class="analysis-info-prompt">
-          <p><q id="code-analysis-prompt">Use Archify to create an architecture diagram for this project and start Architecture Diagnosis.</q></p>
-        </div>
-        <button id="code-analysis-copy" type="button">
-          <span class="analysis-info-glyph" aria-hidden="true"></span>
-          <span>Copy prompt</span>
-        </button>
-      </div>
-      <div id="code-analysis-copy-status" role="status"></div>
-    </section>
-  </dialog>
-
   <script>
     var Archify = {};
     var archifyI18nData = (function () {
@@ -6823,36 +6786,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       return Promise.resolve(fallbackCopy());
     }
-
-    (function () {
-      var trigger = document.getElementById('code-analysis-info');
-      if (!trigger) return;
-      var dialog = document.getElementById('code-analysis-dialog');
-      var status = document.getElementById('code-analysis-copy-status');
-      trigger.addEventListener('click', function () {
-        status.textContent = '';
-        dialog.showModal();
-        trigger.setAttribute('aria-expanded', 'true');
-      });
-      dialog.addEventListener('close', function () {
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus({ preventScroll: true });
-      });
-      // Keep Viewer shortcuts outside the modal while allowing native dialog keys.
-      dialog.addEventListener('keydown', function (event) { event.stopPropagation(); });
-      dialog.addEventListener('click', function (event) {
-        if (event.target !== dialog) return;
-        var bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-      document.getElementById('code-analysis-copy').addEventListener('click', function () {
-        var prompt = document.getElementById('code-analysis-prompt').textContent;
-        copyReaderText(prompt, dialog).then(function (copied) {
-          status.textContent = viewerText(copied ? 'viewer.common.copied' : 'viewer.common.copyFailed');
-        });
-      });
-    })();
 
     (function () {
       var menu = document.getElementById('page-feedback-menu');

@@ -2,7 +2,7 @@
 
 ## Context and objective
 
-Create a bilingual portfolio case study presenting Event Relay as a smaller-scale public learning replica inspired by the author's collaboration with architects on notifications for a European public-sector document-management platform. The transactional outbox is the central narrative: explain the consistency problem, the implemented solution, its operational limits, and the engineering judgment behind the trade-offs. The original platform remains anonymous. Its later evolution is professional context, not functionality attributed to this replica. Reuse the final VIDDS case-study experience for a concise, evidence-backed narrative and an interactive Archify diagram. The public evidence baseline is [Event Relay revision 0ac4bf755af858991a19f356f163dbd64b3c3101](https://github.com/prophet-99/event-relay-backend/tree/0ac4bf755af858991a19f356f163dbd64b3c3101), inspected for this draft; implementation planning must trace claims to source and reconcile documentation with executable behavior.
+Create a bilingual portfolio case study presenting Event Relay as a smaller-scale public implementation that demonstrates mechanisms the author implemented at larger scale for a visa application serving a European government entity. The transactional outbox is the central narrative: explain the consistency problem, the implemented solution, its operational limits, and the engineering judgment behind the trade-offs. The entity and platform remain anonymous. Its later AWS evolution is professional context, not functionality attributed to this repository. Reuse the final VIDDS case-study experience for a concise, evidence-backed narrative and an interactive Archify diagram. The public evidence baseline is [Event Relay revision 0ac4bf755af858991a19f356f163dbd64b3c3101](https://github.com/prophet-99/event-relay-backend/tree/0ac4bf755af858991a19f356f163dbd64b3c3101), inspected for this draft; implementation planning must trace claims to source and reconcile documentation with executable behavior.
 
 The clarified scope also includes correcting the existing About Me portrait-size discrepancy between Safari and Chrome, preserving the current Chrome appearance. Reuse the Archify procedure documented by specification 002 in [the consolidated architecture guide](../../docs/architecture/README.md).
 
@@ -23,8 +23,8 @@ The clarified scope also includes correcting the existing About Me portrait-size
 ## Functional requirements (EARS acceptance criteria)
 
 - RF-1: WHEN a visitor opens the Event Relay case study, THE SYSTEM SHALL present problem, architecture, technical decisions, trade-offs, and results or learning in that order.
-- RF-2: THE SYSTEM SHALL identify Event Relay as a smaller-scale public replica inspired by professional collaboration with architects.
-- RF-3: THE SYSTEM SHALL describe the professional origin only as a European public-sector document-management platform.
+- RF-2: THE SYSTEM SHALL identify Event Relay as a smaller-scale public implementation that demonstrates mechanisms the author implemented professionally at larger scale.
+- RF-3: THE SYSTEM SHALL describe the professional origin only as a visa application for a European government entity, without naming the entity, client, or platform.
 - RF-4: THE SYSTEM SHALL explain the inconsistent outcomes possible when saving notification work and publishing it are independent operations.
 - RF-5: THE SYSTEM SHALL explain the implemented shared transaction that records notification work and its publication intent together.
 - RF-6: THE SYSTEM SHALL distinguish the responsibilities of the request handler, outbox publisher, and delivery consumer.
@@ -36,8 +36,8 @@ The clarified scope also includes correcting the existing About Me portrait-size
 - RF-12: THE SYSTEM SHALL identify crash windows and the absence of verified automatic recovery for work left in intermediate states.
 - RF-13: THE SYSTEM SHALL distinguish implemented retry behavior from declared states or intended behavior without an executable recovery path.
 - RF-14: THE SYSTEM SHALL explain the operational costs of asynchronous processing, including delayed completion and worker supervision.
-- RF-15: THE SYSTEM SHALL identify the original platform's subsequent serverless evolution as professional context outside the replica's implemented capabilities.
-- RF-16: THE SYSTEM SHALL exclude components belonging only to the original platform's later evolution from the implementation diagram.
+- RF-15: THE SYSTEM SHALL identify the professional system's subsequent evolution toward AWS Lambda, DynamoDB, and DynamoDB Streams as context outside this repository's implemented capabilities.
+- RF-16: THE SYSTEM SHALL keep Lambda, DynamoDB, and DynamoDB Streams out of the implementation diagram while presenting their conceptual evolution separately and accurately.
 - RF-17: THE SYSTEM SHALL distinguish measured outcomes from qualitative learning without inventing production traffic, latency, throughput, or reliability metrics.
 - RF-18: WHEN a visitor selects the Event Relay case-study link once, THE SYSTEM SHALL open the case study in the active locale.
 - RF-19: WHEN a visitor opens either supported locale, THE SYSTEM SHALL provide equivalent narrative content with matching block identifiers and order.
@@ -56,7 +56,7 @@ The clarified scope also includes correcting the existing About Me portrait-size
 - RF-32: THE SYSTEM SHALL retain source-revision evidence for technical claims in the case-study maintenance documentation.
 - RF-33: THE SYSTEM SHALL place each explanatory visual beside or immediately after the narrative it supports.
 - RF-34: THE SYSTEM SHALL keep the case-study headings and descriptions left-aligned within a consistent content width.
-- RF-35: THE SYSTEM SHALL include at least three distinct generated conceptual illustrations within the case-study narrative in addition to the interactive architecture diagram and its fallback.
+- RF-35: THE SYSTEM SHALL include at least three distinct generated conceptual illustrations within the case-study narrative in addition to the interactive architecture diagram and its fallback, including a conceptual AWS evolution visual with recognizable Lambda, DynamoDB, and DynamoDB Streams symbols.
 - RF-36: THE SYSTEM SHALL display a fourth distinct generated image as the Event Relay cover in the localized project listing.
 - RF-37: THE SYSTEM SHALL identify generated conceptual illustrations as illustrations rather than screenshots of implemented software.
 - RF-38: THE SYSTEM SHALL provide localized alternative text and conceptual captions for the three narrative illustrations.
@@ -71,7 +71,7 @@ The clarified scope also includes correcting the existing About Me portrait-size
 - Prioritize image quality and use the measured sizes of existing project WebP images as the optimization reference rather than imposing a fixed 250 KB limit. Record that comparison and the final sizes; no fixed HTML size budget was approved.
 - Verify the Event Relay experience through the integrated browser's emulation environment at desktop and mobile viewports, recording its engine/version and the emulated conditions. This is emulated browser coverage, not a claim of validation on physical devices or named native browsers.
 - The About Me correction is limited to portrait sizing and proportions in both locales and themes; preserve the current Chrome appearance, portrait asset, text, and surrounding design. Compare matching emulated viewport dimensions rather than expecting identical rendering across different screen sizes.
-- Give the three narrative visuals distinct explanatory purposes: compare independent writes without an outbox against the shared transaction and asynchronous publisher with an outbox; explain how the publisher port and SQS adapter separate responsibilities; and show the strategy selection for simulated email, SMS, and push. Include an explanatory visual for versioned Alembic migrations and PostgreSQL where it supports the narrative. Use source-backed labels and flows, not decorative abstraction; do not imply real channel delivery.
+- Give the narrative visuals distinct explanatory purposes: compare independent writes without an outbox against the shared transaction and asynchronous publisher with an outbox; explain how the publisher port and SQS adapter separate responsibilities; show the strategy selection for simulated email, SMS, and push; and explain the later professional AWS evolution with a conceptual, recognizable Lambda, DynamoDB, and DynamoDB Streams visual. The AWS evolution visual must not imply that these services run in this repository. Use source-backed labels and flows, not decorative abstraction; do not imply real channel delivery.
 - Use a coherent visual style for the narrative illustrations and listing cover. Avoid fabricated dashboards, delivery confirmations, production metrics, identifiable documents, and client branding. The cover represents the backend concept rather than an application screen.
 - Serve interactive artifacts and localized SVG fallbacks locally without runtime requests to an external diagram host. Defer interactive loading until needed; the narrative must remain usable without scripting.
 - Keep presentation bounded to the article, with usable zoom, pan, inspection, and pause controls. Presentation-exit actions must not reveal redundant supporting cards.
@@ -94,13 +94,13 @@ The clarified scope also includes correcting the existing About Me portrait-size
 - Reuse the documented non-persistent Archify procedure from specification 002; tool unavailability does not authorize replacing Archify, publishing externally, or treating a required asset as complete.
 - Browser engines can size the existing portrait differently at the same viewport; reproduce the reported behavior where possible in the emulation environment, apply only an evidence-backed correction, and verify the responsive layout at mobile width.
 - Reload, history restoration, locale changes, and scrolling must not preserve stale preferences or override a manual pause within the same artifact instance.
-- The professional system's later evolution must not be confused with the public replica or described with confidential topology details.
+- The professional system's later AWS evolution must not be confused with the public implementation or described with confidential topology details.
 
 ## Out of scope
 
 - Changes to the Event Relay backend, including implementing recovery, retries, real delivery providers, or serverless migration.
 - Connecting the portfolio to a live notification service or provisioning cloud resources.
-- Presenting SNS, EventBridge, Lambda, or DynamoDB Streams as implemented replica components. Their mention is limited to high-level professional context approved by the author.
+- Presenting Lambda, DynamoDB, or DynamoDB Streams as implemented public-repository components. Their mention and conceptual visual are limited to the author-approved professional context.
 - Naming the original platform, client, public authority, or internal infrastructure.
 - Unverified production metrics, exactly-once claims, or blanket claims of loss-free delivery.
 - New home-page diagrams, raw dependency graphs, or a redesign of existing case studies. The only additional existing-home-page correction is the explicitly authorized About Me portrait sizing fix.

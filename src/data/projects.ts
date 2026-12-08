@@ -1,7 +1,9 @@
 import AngularIcon from "@/components/icons/Angular.astro"
 import AwsIcon from "@/components/icons/Aws.astro"
 import BootstrapIcon from "@/components/icons/Bootstrap.astro"
+import DockerIcon from "@/components/icons/Docker.astro"
 import ExpressIcon from "@/components/icons/Express.astro"
+import FastApiIcon from "@/components/icons/FastApi.astro"
 import FlaskIcon from "@/components/icons/Flask.astro"
 import PostgreSQLIcon from "@/components/icons/PostgreSQL.astro"
 import PythonIcon from "@/components/icons/Python.astro"
@@ -104,13 +106,28 @@ export const TAGS = {
     class: "bg-[#ffedd5] text-black font-medium",
     icon: AwsIcon,
   },
+  FASTAPI: {
+    name: "FastAPI",
+    class: "bg-[#ccfbf1] text-black font-medium",
+    icon: FastApiIcon,
+  },
+  SQS: {
+    name: "Amazon SQS",
+    class: "bg-[#ffedd5] text-black font-medium",
+    icon: AwsIcon,
+  },
+  DOCKER: {
+    name: "Docker",
+    class: "bg-[#dbeafe] text-black font-medium",
+    icon: DockerIcon,
+  },
 } satisfies Record<string, ProjectTechnology>
 
 export const PROJECTS: Project[] = [
   {
     id: "event-relay",
     image: "/projects/event-relay-project/showcase.webp",
-    tags: [TAGS.PYTHON, TAGS.POSTGRESQL, TAGS.LOCALSTACK],
+    tags: [TAGS.PYTHON, TAGS.FASTAPI, TAGS.POSTGRESQL, TAGS.SQS, TAGS.LOCALSTACK, TAGS.DOCKER],
     preview: { status: "comingSoon" },
     repositories: [
       {

@@ -203,7 +203,7 @@ const en: Translation = {
     "event-relay": {
       title: "Event Relay - Transactional Outbox",
       description:
-        "A public learning replica of a transactional outbox: persist notification intent, publish asynchronously through SQS, and make delivery limits explicit.",
+        "A focused public implementation of transactional-outbox mechanisms I implemented professionally at larger scale: persist notification intent, publish asynchronously through SQS, and make delivery limits explicit.",
     },
   },
   projectsUi: {
@@ -357,7 +357,7 @@ const es: Translation = {
     "event-relay": {
       title: "Event Relay - Transactional Outbox",
       description:
-        "Una réplica pública de aprendizaje de transactional outbox: persistir la intención, publicar asíncronamente mediante SQS y hacer explícitos los límites de entrega.",
+        "Una implementación pública centrada en mecanismos de transactional outbox que implementé profesionalmente a mayor escala: persistir la intención, publicar asíncronamente mediante SQS y hacer explícitos los límites de entrega.",
     },
   },
   projectsUi: {

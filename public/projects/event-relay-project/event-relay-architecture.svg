@@ -960,7 +960,7 @@ License. It is embedded in the analysis page and runs only when Atlas 3D is
 opened. The complete license is preserved in
 `modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
         <title id="archify-diagram-title">Event Relay: transactional outbox flow</title>
-        <desc id="archify-diagram-description">A learning replica: persist first, publish asynchronously</desc>
+        <desc id="archify-diagram-description">A public implementation: persist first, publish asynchronously</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">

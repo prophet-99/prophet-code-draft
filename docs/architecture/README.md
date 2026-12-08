@@ -100,7 +100,33 @@ Do not draw direct API-to-SQS publishing, an outbox as an independent broker, gu
 
 For both locales, keep the local presentation lock, default-live motion with reduced-motion support, offscreen suspension, manual-pause preservation, bfcache reset, readiness signal, and static-fallback behavior equivalent to VIDDS. Reuse the existing stage bridge message names for compatibility unless an approved specification changes them. Record the actual candidates, commands, source revision, exports, and any local changes only after verification.
 
-The five conceptual visual assets are `consistency-problem.webp`, `sqs-adapter.webp`, `notification-strategy.webp`, `database-migrations.webp`, and `showcase.webp`. Their captions and localized alternative text must identify the conceptual relationship without inventing a dashboard, a real delivery provider, client identity, or delivery guarantee. `showcase.webp` is 1672 × 941 pixels and 38,570 bytes; it keeps the conceptual flow inside the central safe area for the listing card crop. Review the listing cover crop at mobile size whenever the asset changes.
+The five conceptual visual assets are `consistency-problem.webp`, `sqs-adapter.webp`, `notification-strategy.webp`, `aws-serverless-evolution.webp`, and `showcase.webp`. Their captions and localized alternative text must identify the conceptual relationship without inventing a dashboard, a real delivery provider, client identity, or delivery guarantee. `showcase.webp` is 1672 × 941 pixels and 75,788 bytes; it keeps its person, phone, and supporting infrastructure inside the central safe area for the listing card crop. Review the listing cover crop at mobile size whenever the asset changes.
+
+### Professional context, AWS CDC, and image provenance — 2026-12-07
+
+Event Relay is a focused public implementation of transactional-outbox and worker mechanisms the author implemented at larger scale for an anonymous visa application serving a European government entity. The public repository remains the source-pinned PostgreSQL/SQS/LocalStack implementation described above; Lambda, DynamoDB, and DynamoDB Streams are not implemented in this public repository and remain absent from the local interactive implementation diagram.
+
+[AWS Prescriptive Guidance for the transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) documents a CDC alternative in which DynamoDB item changes are captured by DynamoDB Streams and a Lambda associated with the stream processes new records. That reference explains the later professional evolution conceptually; it does not establish an undisclosed production topology or alter the relational outbox implementation evidenced by this repository.
+
+| Asset | Purpose | Provenance |
+| --- | --- | --- |
+| `consistency-problem.webp` | Compare independent writes with a shared transactional outbox. | Legacy conceptual asset. Legacy asset provenance was not recorded; retain its source-grounded caption and do not claim a generator, model, or prompt that the repository cannot evidence. |
+| `sqs-adapter.webp` | Explain the publisher port and SQS adapter boundary. | Legacy conceptual asset. Legacy asset provenance was not recorded; retain its source-grounded caption and do not claim a generator, model, or prompt that the repository cannot evidence. |
+| `notification-strategy.webp` | Explain simulated email, SMS, and push strategy selection. | Legacy conceptual asset. Legacy asset provenance was not recorded; retain its source-grounded caption and do not claim a generator, model, or prompt that the repository cannot evidence. |
+| `aws-serverless-evolution.webp` | Show the later professional AWS evolution: DynamoDB → DynamoDB Streams → Lambda. | Generated with OpenAI ImageGen through the Codex built-in image tool on 2026-12-07, then converted locally to WebP with `cwebp` 1.6.0 at quality 88. Brief: dark navy editorial illustration, recognizable DynamoDB, DynamoDB Streams, and AWS Lambda service symbols, directional flow, no client names, no dashboard, and an explicit “not implemented in this public repository” boundary. |
+| `showcase.webp` | User-centered listing cover for the public implementation. | Generated with OpenAI ImageGen through the Codex built-in image tool on 2026-12-08, then converted locally to WebP with `cwebp` 1.6.0 at quality 88. Brief: white background and blue-gray user-centered notification scene, with a database, queue, and person receiving a push notification on a phone. It uses no text, labels, logos, or technical arrows; it is a cover image, not an implementation diagram, and contains no AWS serverless services, dashboards, client identity, or real delivery claim. |
+
+### Storytelling amendment validation — 2026-12-07
+
+The amended case study now identifies Event Relay as a public implementation derived from the author's professional work, while maintaining the anonymized visa-application context. The new AWS visual is adjacent to the later-evolution narrative and labels its Lambda/DynamoDB/DynamoDB Streams flow as contextual rather than repository code. Both localized content blocks preserve the same IDs and order; the local interactive diagram remains the PostgreSQL/SQS/worker implementation and excludes AWS evolution components.
+
+Under Node.js 18.20.8 and pnpm 10.33.0, the updated `pnpm test` passed all 55 tests. The production build completed and generated `/projects/event-relay/` and `/es/proyectos/event-relay/`. It retained the existing sandbox Vite WebSocket `EPERM` diagnostic, three pre-existing `server.js` hints, and CSS minification warning; none prevented the static build.
+
+### Presentation amendment validation — 2026-12-08
+
+The Event Relay project card now uses the user-centered notification cover, while the project badges emphasize only Python, FastAPI, PostgreSQL, Amazon SQS, LocalStack (AWS), and Docker. FastAPI and Docker use local SVG marks sourced from the installed Archify pinned brand catalogue (Simple Icons 16.28.0); no runtime icon request is made. Both localized interactive viewers remove the visible `Code analysis` entry point and dialog while retaining their local presentation, zoom, pan, theme, motion, and fallback behavior.
+
+Under Node.js 18.20.8 and pnpm 10.33.0, `pnpm test` passed all 57 tests and `pnpm build` completed. Browser emulation inspected both localized Event Relay routes at `127.0.0.1:4321`: the cover loaded at 1672 × 941 intrinsic pixels, the six selected badges were present, and neither localized iframe exposed the removed Code analysis controls.
 
 ### Regeneration and privacy check — 2026-12-07
 
@@ -182,8 +208,8 @@ At the 390px mobile override, both localized listings and case-study routes were
 | RF | Evidence | Result |
 | --- | --- | --- |
 | RF-1 | Localized content/parity tests; navigation inspection | Pass |
-| RF-2 | Source-pinned narrative review | Pass |
-| RF-3 | Source-pinned narrative review | Pass |
+| RF-2 | Professional-implementation narrative test and bilingual editorial review | Pass |
+| RF-3 | Anonymous European-government visa-application narrative test and editorial review | Pass |
 | RF-4 | Public source claim inventory and narrative | Pass |
 | RF-5 | `NotificationService.create` evidence and narrative | Pass |
 | RF-6 | Source claim inventory, diagram, and content tests | Pass |
@@ -195,8 +221,8 @@ At the 390px mobile override, both localized listings and case-study routes were
 | RF-12 | Intermediate-state limitation inventory | Pass |
 | RF-13 | Verified-versus-declared behavior review | Pass |
 | RF-14 | Trade-off narrative review | Pass |
-| RF-15 | Professional-context editorial review | Pass |
-| RF-16 | Diagram asset contract tests | Pass |
+| RF-15 | AWS professional-context narrative, official CDC reference, and provenance test | Pass |
+| RF-16 | Local implementation-diagram exclusion and separate AWS visual contract tests | Pass |
 | RF-17 | Editorial review for no fabricated metrics | Pass |
 | RF-18 | One-activation localized navigation check | Pass |
 | RF-19 | Block-ID/order parity tests and route inspection | Pass |
@@ -215,9 +241,9 @@ At the 390px mobile override, both localized listings and case-study routes were
 | RF-32 | Pinned revision and source-link inventory | Pass |
 | RF-33 | Media placement tests and route inspection | Pass |
 | RF-34 | 56rem desktop measurements and layout tests | Pass |
-| RF-35 | Distinct WebP asset tests and visual inspection | Pass |
+| RF-35 | Distinct WebP asset tests and visual inspection, including recognizable AWS evolution asset | Pass |
 | RF-36 | Listing-cover tests and mobile crop inspection | Pass |
-| RF-37 | Conceptual captions and editorial review | Pass |
+| RF-37 | Conceptual captions, generated-image provenance, and editorial review | Pass |
 | RF-38 | Localized captions/alt-text tests | Pass |
 | RF-39 | Matching viewport portrait measurements | Pass |
 

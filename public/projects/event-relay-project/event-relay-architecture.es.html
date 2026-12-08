@@ -6204,11 +6204,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span id="present-label">Presentar</span>
     </button>
     </div>
-    <button id="code-analysis-info" class="analysis-entry" type="button"
-            aria-haspopup="dialog" aria-expanded="false" aria-controls="code-analysis-dialog">
-      <span class="analysis-entry-icon" aria-hidden="true"></span>
-      <span>Análisis de código</span>
-    </button>
     <div class="export-wrap">
       <button id="btn-export" type="button"
               title="Exportar diagrama (E)"
@@ -6262,7 +6257,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>Event Relay: flujo transactional outbox</h1>
       </div>
-      <p class="subtitle">Una réplica de aprendizaje: persistir primero y publicar de forma asíncrona</p>
+      <p class="subtitle">Una implementación pública: persistir primero y publicar de forma asíncrona</p>
     </div>
 
 
@@ -6274,7 +6269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          data-preset-badge-editorial-plate="ARCHIFY / LÁMINA 04">
       <svg viewBox="0 0 826 768" role="img" lang="es" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">Event Relay: flujo transactional outbox</title>
-        <desc id="archify-diagram-description">Una réplica de aprendizaje: persistir primero y publicar de forma asíncrona</desc>
+        <desc id="archify-diagram-description">Una implementación pública: persistir primero y publicar de forma asíncrona</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6720,38 +6715,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 
 
-  <dialog id="code-analysis-dialog" class="no-print" aria-labelledby="code-analysis-title">
-    <header class="analysis-info-header">
-      <span class="analysis-info-mark" aria-hidden="true"></span>
-      <div class="analysis-info-heading">
-        <h2 id="code-analysis-title">Diagnóstico de arquitectura</h2>
-        <p class="analysis-info-badge">Integrado en Archify, se ejecuta en tu equipo</p>
-      </div>
-      <form method="dialog">
-        <button class="analysis-info-close" type="submit" aria-label="Cerrar" autofocus><span class="analysis-info-glyph" aria-hidden="true"></span></button>
-      </form>
-    </header>
-    <ul class="analysis-info-features">
-      <li data-feature="star"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Mapa estelar radial</strong> <span>Explora las dependencias entre archivos y funciones en un mapa estelar radial.</span></span></li>
-      <li data-feature="model"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Modelo 3D giratorio</strong> <span>Gira un modelo 3D para ver cómo se conectan los módulos.</span></span></li>
-      <li data-feature="counts"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Problemas por componente</strong> <span>Consulta cuántos problemas hay en cada componente del diagrama, las zonas con más dependencias, los ciclos y las dependencias que el diagrama no muestra.</span></span></li>
-      <li data-feature="fix"><span class="analysis-info-icon" aria-hidden="true"></span><span class="analysis-info-copy"><strong>Código fuente y correcciones con IA</strong> <span>Abre el código fuente de cada hallazgo y encárgale a una IA que lo corrija.</span></span></li>
-    </ul>
-    <section class="analysis-info-start">
-      <p class="analysis-info-ask">Pídele a tu asistente de IA:</p>
-      <div class="analysis-info-bubble">
-        <div class="analysis-info-prompt">
-          <p><q id="code-analysis-prompt">Usa Archify para crear un diagrama de arquitectura de este proyecto e iniciar el diagnóstico de arquitectura.</q></p>
-        </div>
-        <button id="code-analysis-copy" type="button">
-          <span class="analysis-info-glyph" aria-hidden="true"></span>
-          <span>Copiar instrucción</span>
-        </button>
-      </div>
-      <div id="code-analysis-copy-status" role="status"></div>
-    </section>
-  </dialog>
-
   <script>
     var Archify = {};
     var archifyI18nData = (function () {
@@ -6823,36 +6786,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       return Promise.resolve(fallbackCopy());
     }
-
-    (function () {
-      var trigger = document.getElementById('code-analysis-info');
-      if (!trigger) return;
-      var dialog = document.getElementById('code-analysis-dialog');
-      var status = document.getElementById('code-analysis-copy-status');
-      trigger.addEventListener('click', function () {
-        status.textContent = '';
-        dialog.showModal();
-        trigger.setAttribute('aria-expanded', 'true');
-      });
-      dialog.addEventListener('close', function () {
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus({ preventScroll: true });
-      });
-      // Keep Viewer shortcuts outside the modal while allowing native dialog keys.
-      dialog.addEventListener('keydown', function (event) { event.stopPropagation(); });
-      dialog.addEventListener('click', function (event) {
-        if (event.target !== dialog) return;
-        var bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-      document.getElementById('code-analysis-copy').addEventListener('click', function () {
-        var prompt = document.getElementById('code-analysis-prompt').textContent;
-        copyReaderText(prompt, dialog).then(function (copied) {
-          status.textContent = viewerText(copied ? 'viewer.common.copied' : 'viewer.common.copyFailed');
-        });
-      });
-    })();
 
     (function () {
       var menu = document.getElementById('page-feedback-menu');

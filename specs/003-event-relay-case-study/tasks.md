@@ -149,3 +149,35 @@ Perform browser checks against the production preview through the integrated bro
 - [x] T32 — Deliver the verified preview and implementation report (10 min; dependencies: T31; RF-1–39 delivery gate).
   Start or confirm the local preview and open its actual reachable Event Relay route. Report changed files, decisions, diagram flow, four images, regeneration instructions, test/build results, and remaining limitations.
   Done when: The user receives a working preview URL/port and self-contained final evidence without claims stronger than the recorded checks.
+
+## Approved storytelling amendment — professional implementation and AWS evolution
+
+- [x] T33 — Revise the claim inventory and bilingual narrative (25 min; dependencies: T32; RF-1–3, RF-15–17, RF-31–32).
+  Reframe Event Relay as a demonstrative public implementation of mechanisms the author implemented at larger scale for an anonymous European-government visa application. Keep the local implementation and later AWS evolution explicitly separate.
+  Done when: Neither locale calls Event Relay a learning replica, both state the professional context accurately, and no client, entity, or private topology is disclosed.
+
+- [x] T34 — Replace the migrations illustration with the AWS evolution asset (25 min; dependencies: T33; RF-15–16, RF-20, RF-33, RF-35, RF-37–38).
+  Generate, inspect, and integrate a conceptual WebP visual containing recognizable Lambda, DynamoDB, and DynamoDB Streams symbols. Replace the migrations asset and use localized accessible descriptions/captions that label it as later professional context rather than repository implementation.
+  Done when: The new local image is rendered beside the AWS-evolution narrative in both locales and the unused migrations asset is removed.
+
+- [x] T35 — Record AWS source and image provenance (20 min; dependencies: T34; RF-15–16, RF-29–32, RF-37).
+  Document the AWS Prescriptive Guidance transactional-outbox reference, the distinction between DynamoDB Streams CDC and this repository's relational outbox, and the generation provenance of all Event Relay conceptual images.
+  Done when: A maintainer can identify the source boundary, reproduce the asset brief, and avoid representing the AWS evolution as code in this repository.
+
+- [x] T36 — Add focused regression checks and validate delivery (25 min; dependencies: T35; RF-1–39 verification gate).
+  Add or update assertions for the corrected professional-storytelling copy, AWS image metadata, local-only implementation diagram, and removed migration reference. Run `pnpm test` then `pnpm build` with Node 18.20.8/pnpm 10.33.0, and inspect both localized routes.
+  Done when: Tests and production build pass, documentation reflects the revised evidence, and browser inspection confirms the visual/narrative separation.
+
+## Approved presentation amendment — architecture-first project card
+
+- [x] T37 — Add regression coverage for the technical showcase, complete stack badges, and removed Code analysis UI (20 min; dependencies: T36).
+  Record source-verified Event Relay technologies and assert that both local diagram artifacts exclude the unrelated Code analysis interface without removing the presentation runtime.
+  Done when: New assertions fail before implementation and describe the approved project-card and viewer behavior.
+
+- [x] T38 — Implement the complete technology badges and remove Code analysis (25 min; dependencies: T37).
+  Register Python, FastAPI, PostgreSQL, Amazon SQS, LocalStack, and Docker as Event Relay badges, with local FastAPI and Docker logos. Remove the Code analysis entry point, dialog, styles, and scripts from both localized local HTML artifacts while preserving viewer controls and readiness behavior.
+  Done when: The project listing exposes the complete source-verified stack and neither diagram offers Code analysis.
+
+- [x] T39 — Replace and document the user-centered notification showcase (25 min; dependencies: T38).
+  Generate a white, blue-gray 16:9 WebP cover with a person receiving a push notification, a database and queue as quiet supporting elements, and no labels, arrows, logos, or diagram boxes; record provenance and inspect it in both localized project listings.
+  Done when: The project card presents a readable editorial cover with no AWS-context confusion, tests/build pass, and browser emulation confirms the card and diagrams remain usable.

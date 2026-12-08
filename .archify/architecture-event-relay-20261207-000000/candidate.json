@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Event Relay: transactional outbox flow",
-    "subtitle": "A learning replica: persist first, publish asynchronously",
+    "subtitle": "A public implementation: persist first, publish asynchronously",
     "locale": "en",
     "output": "public/projects/event-relay-project/event-relay-architecture.en.html",
     "quality_profile": "showcase",
